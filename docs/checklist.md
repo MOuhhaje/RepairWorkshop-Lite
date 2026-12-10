@@ -1,4 +1,4 @@
-# Checklist de conformité OFPPT — état après phase 7
+# Checklist de conformité OFPPT — état après audit final
 
 Légende : « confirmé » = résultat communiqué par le développeur ; « implémenté » = code présent, validation complète à faire. Ne pas confondre présence du code et preuve de fonctionnement.
 
@@ -18,13 +18,13 @@ Légende : « confirmé » = résultat communiqué par le développeur ; « impl
 | React Router v6, six routes, useParams, protection, Outlet, 404 | Implémenté ; conserver v6 conformément au cahier, vulnérabilités non résolues |
 | Bootstrap, animation, asset src/assets | Présents dans le code ; vérifier visuellement |
 | Deux hooks utilisés chacun au moins deux fois | useLoadData sur plusieurs écrans et useQueryFilters sur deux listes |
-| Six tests passants minimum | 29 confirmés (17 backend + 12 frontend) jusqu'à phase 4 ; 71 écrits au total, résultats ultérieurs à confirmer |
+| Six tests passants minimum | 29 confirmés (17 backend + 12 frontend) jusqu'à phase 4 ; 84 écrits au total, résultats ultérieurs à confirmer |
 | Quatre états sur chaque écran de données | Implémentés ; test exhaustif serveur coupé et réessai à faire |
 
 ## Livraison
 
 - [ ] Déploiement public et F5 sur route interne : bloqué par les avis de sécurité React Router v6 ; obtenir une solution sécurisée compatible ou une dérogation du formateur.
-- [ ] Au moins 20 commits répartis sur la période : 23 commits observés sur main avant ce commit de documentation, tous datés du 10/12/2026 ; le nombre est atteint mais la répartition dans le temps n'est pas démontrée. Ne pas fabriquer l'historique.
+- [ ] Au moins 20 commits répartis sur la période : 31 commits observés sur main avant le commit d'audit final, tous datés du 10/12/2026 ; le nombre est atteint mais la répartition dans le temps n'est pas démontrée. Ne pas fabriquer l'historique.
 - [ ] Document de conception final de 3 à 6 pages (brouillon Markdown disponible).
 - [ ] README : ajouter 3 captures réelles, préciser la répartition et compléter les limitations.
 - [ ] Bilan chiffré réel : composants, slices, thunks, sélecteurs, tests, plus long composant, commits par personne, temps et retour d'expérience en 15 lignes.
@@ -33,7 +33,7 @@ Légende : « confirmé » = résultat communiqué par le développeur ; « impl
 ## Validation locale finale
 
 1. Lancer les migrations sans effacer les données : php artisan migrate.
-2. Exécuter php artisan test (37 tests attendus), npm test (34 tests attendus), npm run build.
+2. Exécuter php artisan test (41 tests attendus), npm test (43 tests attendus), npm run build.
 3. Tester le dashboard vide puis avec des dossiers payés, impayés, annulés, échoués et clôturés ; recalculer les quatre KPI à la main.
 4. Combiner recherche, statut et type, copier l'URL dans un nouvel onglet et actualiser.
 5. Arrêter Laravel pendant une consultation, vérifier le message et le bouton Réessayer ; redémarrer Laravel et réessayer.

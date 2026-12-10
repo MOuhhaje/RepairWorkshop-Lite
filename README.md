@@ -18,7 +18,7 @@ React (JavaScript), Vite, Redux Toolkit, React Router v6, Bootstrap CSS, Axios, 
 
 ## Installation
 
-Prérequis : Node.js 20.19+ ou 22.12+, npm, PHP 8.3+ (avec PDO MySQL, PDO SQLite pour les tests et extensions Laravel), Composer 2, MySQL. Laravel 13, React 19, Vite 7, Router v6.
+Prérequis : Node.js 22.12+ (branche 22 LTS) ou 24+, npm, PHP 8.4.1+ (PHP 8.5 recommandé ; le fichier composer.lock impose au moins 8.4.1 ; PDO MySQL, PDO SQLite pour les tests et extensions Laravel), Composer 2, MySQL. Laravel 13, React 19, Vite 7, Router v6.
 
 ```bash
 git clone https://github.com/MOuhhaje/RepairWorkshop-Lite.git
@@ -43,7 +43,7 @@ Dans un second terminal, depuis la racine du dépôt :
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
@@ -51,7 +51,7 @@ Ouvrir http://localhost:5173 (utiliser localhost, pas 127.0.0.1, côté navigate
 
 ### Tests
 
-Backend : `php artisan test` depuis backend. Frontend : `npm test` et `npm run build` depuis frontend. 37 tests backend et 39 tests frontend écrits. Les 29 tests des phases 1 à 4 ont été confirmés localement et les 13 contrôles manuels de phase 5 sont validés ; les sorties détaillées des tests automatisés des phases 5 à 7 et de la refonte restent à confirmer. SQLite en mémoire pour les tests backend, MySQL pour l'application. Après installation, conserver composer.lock et package-lock.json dans Git.
+Backend : `php artisan test` depuis backend. Frontend : `npm test` et `npm run build` depuis frontend. 41 tests backend et 43 tests frontend écrits. Les 29 tests des phases 1 à 4 ont été confirmés localement et les 13 contrôles manuels de phase 5 sont validés ; les sorties détaillées des tests automatisés des phases 5 à 7 et de la refonte restent à confirmer. SQLite en mémoire pour les tests backend, MySQL pour l'application. Après installation, conserver composer.lock et package-lock.json dans Git.
 
 L'environnement de travail n'a pas accès aux registres de dépendances ; les commandes ci-dessus restent à valider sur une machine connectée. La configuration de production (routage SPA F5, proxy et HTTPS) sera traitée au déploiement.
 
@@ -73,7 +73,7 @@ Scaffold Laravel standard, endpoint GET /api/health, projet React/Vite, Bootstra
 Déploiement public, captures d'écran et documentation finale restent à livrer. Les dossiers restent actifs jusqu'à la restitution et clôture. Les fonctions avancées du dépôt original sont exclues du périmètre pédagogique (voir conception).
 
 ## Bugs connus
-React Router v6 conservé pour respecter le cahier des charges ; audit npm local signale encore deux vulnérabilités liées au routeur. Développement local uniquement avec données fictives ; pas de déploiement public avant résolution. Phase 5 validée manuellement ; fonctionnement des phases 6 et 7 confirmé par le développeur avant la refonte ; régression visuelle et tests de la refonte à vérifier. Les écrans CRUD ont passé les tests et le build ; vérification manuelle exhaustive non confirmée. Les fichiers de verrouillage locaux doivent être synchronisés si nécessaire.
+React Router 6.30.6 conservé pour respecter le cahier des charges ; les avis GHSA-x8j4-g9rr-8j87 et GHSA-wrjc-x8rr-h8h6 affectent cette version. Relancer npm audit pour connaître l'ensemble des avis applicables. Développement local uniquement avec données fictives ; pas de déploiement public avant résolution. Phase 5 validée manuellement ; fonctionnement des phases 6 et 7 confirmé par le développeur avant la refonte ; régression visuelle et tests de la refonte à vérifier. Les écrans CRUD ont passé les tests et le build ; vérification manuelle exhaustive non confirmée. Les fichiers composer.lock et package-lock.json sont présents ; utiliser composer install et npm ci pour reproduire les versions.
 
 ## Captures d'écran
 À ajouter après réalisation (3 minimum).
@@ -103,3 +103,7 @@ Voir [la checklist de conformité](docs/checklist.md) pour les preuves et les po
 ## Refonte UI et simplification
 
 Navigation responsive, thème Bootstrap commun, tableaux et statuts réutilisables, formulaires harmonisés et filtres conservés au retour d’un dossier. Les composants PageHeader, DataTable, DataState, Feedback et RepairTable évitent la duplication de JSX. Les trois slices CRUD conservent leurs actions distinctes et partagent les fonctions de requête et de cycle de chargement. Le hook useAsyncAction centralise l’attente et les messages. Aucune dépendance supplémentaire, ni modification du backend ou de la base. Cinq tests de régression ont été ajoutés ; relancer npm test et npm run build avant livraison.
+
+## Audit final du code
+
+Voir [docs/audit.md](docs/audit.md). Les contrôles de stock et de session ont été renforcés ; les tests sont isolés sur SQLite en mémoire. Les messages de validation ont été traduits pour les règles utilisées. Les 8 nouveaux tests restent à exécuter ; aucun changement de dépendance ni migration supplémentaire.
