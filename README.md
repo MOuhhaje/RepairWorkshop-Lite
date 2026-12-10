@@ -5,7 +5,7 @@ Application web de suivi des clients, appareils, réparations, devis et pièces.
 Version pédagogique simplifiée de [RepairWorkshop](https://github.com/MOuhhaje/RepairWorkshop).
 
 ## État actuel
-Phases 1 à 4 validées au niveau des tests et du build : 17 tests backend et 12 frontend passés, build Vite réussi. Phase 5 : 13/13 vérifications manuelles confirmées par le développeur. Phase 6 : paiement et restitution implémentés ; tests et build à vérifier localement.
+Phases 1 à 4 validées au niveau des tests et du build : 17 tests backend et 12 frontend passés, build Vite réussi. Phase 5 : 13/13 vérifications manuelles confirmées par le développeur. Phase 6 : paiement et restitution implémentés ; validation complète à confirmer. Phase 7 : tableau de bord et quatre indicateurs calculés implémentés ; nouveaux tests et build à vérifier localement.
 
 ## Technologies retenues
 React (JavaScript), Vite, Redux Toolkit, React Router v6, Bootstrap CSS, Axios, Laravel, Sanctum et MySQL. Vitest pour les tests frontend ; tests Laravel pour les règles serveur. Installation locale, sans Docker.
@@ -51,7 +51,7 @@ Ouvrir http://localhost:5173 (utiliser localhost, pas 127.0.0.1, côté navigate
 
 ### Tests
 
-Backend : `php artisan test` depuis backend. Frontend : `npm test` et `npm run build` depuis frontend. 37 tests backend et 27 tests frontend écrits. Les 29 tests des phases 1 à 4 ont été confirmés localement et les 13 contrôles manuels de phase 5 sont validés ; les résultats des tests automatisés des phases 5 et 6 restent à confirmer. SQLite en mémoire pour les tests backend, MySQL pour l'application. Après installation, conserver composer.lock et package-lock.json dans Git.
+Backend : `php artisan test` depuis backend. Frontend : `npm test` et `npm run build` depuis frontend. 37 tests backend et 34 tests frontend écrits. Les 29 tests des phases 1 à 4 ont été confirmés localement et les 13 contrôles manuels de phase 5 sont validés ; les résultats des tests automatisés des phases 5 à 7 restent à confirmer. SQLite en mémoire pour les tests backend, MySQL pour l'application. Après installation, conserver composer.lock et package-lock.json dans Git.
 
 L'environnement de travail n'a pas accès aux registres de dépendances ; les commandes ci-dessus restent à valider sur une machine connectée. La configuration de production (routage SPA F5, proxy et HTTPS) sera traitée au déploiement.
 
@@ -70,10 +70,10 @@ Mot de passe de démonstration commun : `DemoPassword2026!`. Ne jamais utiliser 
 Scaffold Laravel standard, endpoint GET /api/health, projet React/Vite, Bootstrap et logo, Redux Provider/store et thunk avec trois états, écran de vérification API avec erreur et réessai, route d'accueil et 404. Authentification par session, middleware de rôle, seeder fictif, formulaire de connexion et routes protégées validés localement. Gestion des clients (liste, création, consultation API, modification), appareils et pièces (CRUD complet), recherche locale, formulaires Bootstrap, états de chargement/erreur/vide/rempli, confirmation de suppression et Redux ajoutés. Routes gérant : /clients, /devices, /parts. Le mot de passe initial du client reste hors Redux ; la création utilise Axios puis recharge la liste par thunk.
 
 ## Fonctionnalités non réalisées
-Dashboard calculé et déploiement restent à développer. Les dossiers restent actifs jusqu'à la restitution et clôture. Les fonctions avancées du dépôt original sont exclues du périmètre pédagogique (voir conception).
+Déploiement public, captures d'écran et documentation finale restent à livrer. Les dossiers restent actifs jusqu'à la restitution et clôture. Les fonctions avancées du dépôt original sont exclues du périmètre pédagogique (voir conception).
 
 ## Bugs connus
-React Router v6 conservé pour respecter le cahier des charges ; audit npm local signale encore deux vulnérabilités liées au routeur. Développement local uniquement avec données fictives ; pas de déploiement public avant résolution. Phase 5 validée manuellement ; nouvelle migration, écrans et tests de phase 6 non encore vérifiés à l'exécution. Les écrans CRUD ont passé les tests et le build ; vérification manuelle exhaustive non confirmée. Les fichiers de verrouillage locaux doivent être synchronisés si nécessaire.
+React Router v6 conservé pour respecter le cahier des charges ; audit npm local signale encore deux vulnérabilités liées au routeur. Développement local uniquement avec données fictives ; pas de déploiement public avant résolution. Phase 5 validée manuellement ; validation complète de la phase 6 et du tableau de bord non encore confirmée. Les écrans CRUD ont passé les tests et le build ; vérification manuelle exhaustive non confirmée. Les fichiers de verrouillage locaux doivent être synchronisés si nécessaire.
 
 ## Captures d'écran
 À ajouter après réalisation (3 minimum).
@@ -93,3 +93,9 @@ Routes : `/repairs`, `/repairs/:id`, `/my-repairs`, `/my-repairs/:id`. Les filtr
 ## Phase 6 — Paiement et restitution
 
 Le gérant enregistre un paiement positif, unique et exact après réussite des tests et acceptation du devis. Aucun paiement partiel, en ligne ou remboursement. Le paiement ne modifie pas le statut technique REPARE. La restitution clôture le dossier après paiement intégral, ou gratuitement si le montant est nul, le devis refusé ou l'échec définitif. La date de clôture et le résultat technique sont conservés. Le client voit son paiement ; le technicien ne voit pas les données d'encaissement. Les dossiers clôturés libèrent l'appareil pour une nouvelle réparation. Les deux actions sont protégées côté serveur et transactionnelles.
+
+## Phase 7 — Tableau de bord
+
+Le gérant consulte quatre KPI calculés sur la liste complète des dossiers autorisés : nombre total, nombre actif (hors CLOTURE), réparations réussies (test réussi et REPARE ou CLOTURE), et somme des paiements enregistrés. Les montants sont additionnés exactement en centimes avec BigInt, puis convertis en chaîne décimale ; aucune valeur BigInt n'est stockée dans Redux. Deux sélecteurs mémorisés calculent les KPI et les cinq dossiers les plus récents. Les états de chargement, erreur, vide et rempli sont traités. Aucun endpoint ou paquet supplémentaire.
+
+Voir [la checklist de conformité](docs/checklist.md) pour les preuves et les points à vérifier avant livraison.

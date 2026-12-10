@@ -1,25 +1,45 @@
-# Checklist de conformité OFPPT
+# Checklist de conformité OFPPT — état après phase 7
 
-Toutes les cases restent à valider par une preuve réelle.
+Légende : « confirmé » = résultat communiqué par le développeur ; « implémenté » = code présent, validation complète à faire. Ne pas confondre présence du code et preuve de fonctionnement.
 
-- [ ] Au moins quatre entités reliées (7 tables prévues).
-- [ ] Deux CRUD complets : appareils, pièces, y compris suppression sans dépendances.
-- [ ] Trois refus métier avec messages clairs ; vérifier côté serveur.
-- [ ] Quatre KPI calculés ; vérification manuelle d'un KPI.
-- [ ] Recherche + statut + type combinables via createSelector et URL ; copie de l'URL dans un nouvel onglet.
-- [ ] Authentification et deux rôles réellement différents au minimum (3 prévus).
-- [ ] API Laravel opérationnelle.
-- [ ] Redux configureStore, createSlice par domaine, createAsyncThunk (3 états), Provider, useSelector/useDispatch.
-- [ ] Sélecteurs externes dont au moins un mémorisé ; aucune liste filtrée en Redux.
-- [ ] Router v6 : au moins 6 routes, useParams, protection, Outlet, 404.
-- [ ] Bootstrap, animation, asset importé depuis src/assets.
-- [ ] Deux hooks personnalisés utilisés chacun deux fois.
-- [ ] Au moins six tests passants (filtre combiné, KPI, accès, devis refusé, stock insuffisant, paiement invalide, restitution bloquée).
-- [ ] Tous écrans de données : chargement, erreur, vide, rempli ; serveur arrêté et réessai.
-- [ ] Déploiement et F5 sur route interne.
-- [ ] 20 commits réels minimum répartis pendant le projet.
-- [ ] Document de conception final 3–6 pages, avec croquis, arbre des composants et props.
-- [ ] README : projet 3 lignes, 3 captures, installation, comptes de test, réalisé/non réalisé, bugs, architecture, répartition.
-- [ ] Bilan réel : composants, slices, thunks, sélecteurs dont mémorisés, tests, plus long composant, commits par personne, temps et retour d'expérience 15 lignes.
-- [ ] Démo 15 min : 2 rôles, CRUD, refus, filtres, URL, KPI, serveur arrêté, F5, voyage dans le temps Redux DevTools.
-- [ ] Binôme et répartition confirmés ; dérogation éventuelle auprès du formateur ; savoir expliquer le code et l'usage de l'IA.
+## Fonctionnel et technique
+
+| Exigence | État / preuve |
+|---|---|
+| Au moins quatre entités reliées | 7 entités métier implémentées ; dernière migration à confirmer |
+| Deux CRUD complets | Appareils et pièces ; tests backend phase 4 confirmés |
+| Trois refus métier explicites | Devis non accepté, stock insuffisant, paiement incorrect, restitution impayée ; tests finaux à confirmer |
+| Quatre indicateurs calculés | Dashboard et sélecteur implémentés ; contrôle manuel et tests à faire |
+| Recherche + deux filtres combinables dans URL | q, status, type via useQueryFilters et createSelector ; phase 5 vérifiée manuellement, nouvel onglet à contrôler |
+| Authentification et au moins deux rôles | Trois rôles, tests et connexion confirmés phase 3 |
+| API Laravel | Fonctionnement confirmé phases 2–5 ; revalider phase 6 |
+| Redux Toolkit | configureStore, Provider, slices, thunks à trois états, useSelector/useDispatch présents |
+| Sélecteurs externes et mémorisés | Filtres, types, KPI et dossiers récents dérivés sans stockage de liste filtrée |
+| React Router v6, six routes, useParams, protection, Outlet, 404 | Implémenté ; conserver v6 conformément au cahier, vulnérabilités non résolues |
+| Bootstrap, animation, asset src/assets | Présents dans le code ; vérifier visuellement |
+| Deux hooks utilisés chacun au moins deux fois | useLoadData sur plusieurs écrans et useQueryFilters sur deux listes |
+| Six tests passants minimum | 29 confirmés (17 backend + 12 frontend) jusqu'à phase 4 ; 71 écrits au total, résultats ultérieurs à confirmer |
+| Quatre états sur chaque écran de données | Implémentés ; test exhaustif serveur coupé et réessai à faire |
+
+## Livraison
+
+- [ ] Déploiement public et F5 sur route interne : bloqué par les avis de sécurité React Router v6 ; obtenir une solution sécurisée compatible ou une dérogation du formateur.
+- [ ] Au moins 20 commits répartis sur la période : 23 commits observés sur main avant ce commit de documentation, tous datés du 10/12/2026 ; le nombre est atteint mais la répartition dans le temps n'est pas démontrée. Ne pas fabriquer l'historique.
+- [ ] Document de conception final de 3 à 6 pages (brouillon Markdown disponible).
+- [ ] README : ajouter 3 captures réelles, préciser la répartition et compléter les limitations.
+- [ ] Bilan chiffré réel : composants, slices, thunks, sélecteurs, tests, plus long composant, commits par personne, temps et retour d'expérience en 15 lignes.
+- [ ] Binôme et répartition confirmés ; respecter la modalité prévue par le cahier et demander au formateur toute dérogation nécessaire.
+
+## Validation locale finale
+
+1. Lancer les migrations sans effacer les données : php artisan migrate.
+2. Exécuter php artisan test (37 tests attendus), npm test (34 tests attendus), npm run build.
+3. Tester le dashboard vide puis avec des dossiers payés, impayés, annulés, échoués et clôturés ; recalculer les quatre KPI à la main.
+4. Combiner recherche, statut et type, copier l'URL dans un nouvel onglet et actualiser.
+5. Arrêter Laravel pendant une consultation, vérifier le message et le bouton Réessayer ; redémarrer Laravel et réessayer.
+6. Vérifier toutes les pages sur écran étroit, les états vides, le 404, les droits des rôles et les actions Redux dans DevTools.
+7. Capturer les résultats réels pour la livraison. Vérifier npm audit et composer audit sans désactiver les contrôles.
+
+## Soutenance (15 minutes)
+
+2 min problème et utilisateurs ; 6 min démonstration avec Redux DevTools (deux rôles, CRUD, refus métier, filtres, URL copiée, KPI vérifié, serveur arrêté, F5 en ligne, voyage dans le temps) ; 2 min retour d'expérience ; 5 min questions. Préparer l'explication du code, les choix Redux/local/calculé et les exemples d'usage de l'IA. Les deux membres parlent si travail en binôme.
