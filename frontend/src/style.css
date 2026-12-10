@@ -1,0 +1,15 @@
+body {
+  background: #f6f9f8;
+  color: #0f172a;
+}
+.connection-card {
+  max-width: 640px;
+}
+.btn-success {
+  --bs-btn-bg: #1f6f5c;
+  --bs-btn-border-color: #1f6f5c;
+  transition: background-color 180ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}
