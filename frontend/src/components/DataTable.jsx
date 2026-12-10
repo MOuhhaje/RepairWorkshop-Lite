@@ -4,7 +4,7 @@ export default function DataTable({ columns, items, actions }) {
   return <div className="data-table">
     <table className="table table-hover">
       <thead><tr>
-        {columns.map(column => <th scope="col" key={column.label}>{column.label}</th>)}
+        {columns.map(column => <th scope="col" key={column.label}>{t(column.label)}</th>)}
         {actions && <th scope="col" className="text-end">{t('Actions')}</th>}
       </tr></thead>
       <tbody>{items.map(item => <tr key={item.id}>

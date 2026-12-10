@@ -1,3 +1,4 @@
+import { usePreferences } from '../preferences'
 import { useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
 import useLoadData from '../hooks/useLoadData'
@@ -9,6 +10,7 @@ import DataState from '../components/DataState'
 import StatCard from '../components/StatCard'
 
 export default function Dashboard() {
+  const { t } = usePreferences()
   const data = useLoadData(selectRepairs, fetchRepairs)
   const stats = useSelector(selectDashboardStats)
   const recent = useSelector(selectRecentRepairs)
@@ -22,7 +24,7 @@ export default function Dashboard() {
 
   return <section>
     <PageHeader title="Tableau de bord" description="Vue globale de l’atelier, tous dossiers confondus.">
-      <button className="btn btn-outline-secondary" disabled={data.status === 'loading'} onClick={() => data.reload().catch(() => {})}>Actualiser</button>
+      <button className="btn btn-outline-secondary" disabled={data.status === 'loading'} onClick={() => data.reload().catch(() => {})}>{t("Actualiser")}</button>
     </PageHeader>
 
     <DataState status={data.status} error={data.error} empty={false} onRetry={() => data.reload().catch(() => {})}>
@@ -35,10 +37,10 @@ export default function Dashboard() {
       <div className="card">
         <div className="card-body">
           <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-            <h2 className="h5 mb-0">Dossiers récents</h2>
-            <Link to="/repairs" className="btn btn-sm btn-outline-success">Tous les dossiers</Link>
+            <h2 className="h5 mb-0">{t("Dossiers récents")}</h2>
+            <Link to="/repairs" className="btn btn-sm btn-outline-success">{t("Tous les dossiers")}</Link>
           </div>
-          {recent.length === 0 ? <p className="text-secondary mb-0">Aucun dossier enregistré.</p> :
+          {recent.length === 0 ? <p className="text-secondary mb-0">{t("Aucun dossier enregistré.")}</p> :
             <RepairTable items={recent} compact />}
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { usePreferences } from '../preferences'
 import { useDispatch } from 'react-redux'
 import CrudPage from '../components/CrudPage'
 import useLoadData from '../hooks/useLoadData'
@@ -13,6 +14,7 @@ const columns = [
 ]
 
 export default function Devices() {
+  const { t } = usePreferences()
   const dispatch = useDispatch()
   const data = useLoadData(selectDevices, fetchDevices)
   const clients = useLoadData(selectClients, fetchClients)
@@ -28,8 +30,8 @@ export default function Devices() {
     createDisabled={clients.status !== 'succeeded' || !clients.items.length}
     onSave={(id, values) => dispatch(id ? updateDevice({ id, values }) : createDevice(values)).unwrap()}
     onDelete={id => dispatch(deleteDevice(id)).unwrap()}>
-    {clients.status === 'failed' && <div className="alert alert-danger">Clients indisponibles. <button className="btn btn-sm btn-outline-danger" onClick={() => clients.reload().catch(() => {})}>Réessayer</button></div>}
-    {clients.status === 'succeeded' && !clients.items.length && <div className="alert alert-info">Créez un client avant d'ajouter un appareil.</div>}
-    {(clients.status === 'loading' || clients.status === 'idle') && <p role="status">Chargement des clients…</p>}
+    {clients.status === 'failed' && <div className="alert alert-danger">{t("Clients indisponibles.")} <button className="btn btn-sm btn-outline-danger" onClick={() => clients.reload().catch(() => {})}>{t("Réessayer")}</button></div>}
+    {clients.status === 'succeeded' && !clients.items.length && <div className="alert alert-info">{t("Créez un client avant d'ajouter un appareil.")}</div>}
+    {(clients.status === 'loading' || clients.status === 'idle') && <p role="status">{t("Chargement des clients…")}</p>}
   </CrudPage>
 }
