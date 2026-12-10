@@ -1,3 +1,4 @@
+import { usePreferences } from '../preferences'
 import { repairStatuses } from '../store/repairSelectors'
 
 const tones = {
@@ -7,5 +8,6 @@ const tones = {
 }
 
 export default function RepairStatus({ status }) {
-  return <span className="status-pill" data-tone={tones[status]}>{repairStatuses[status] || status}</span>
+  const { t } = usePreferences()
+  return <span className="status-pill" data-tone={tones[status]}>{t(repairStatuses[status] || status)}</span>
 }

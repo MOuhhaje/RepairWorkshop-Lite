@@ -102,3 +102,15 @@ h1, h2, h3 { letter-spacing: -.025em; font-weight: 650; }
 [data-bs-theme="dark"] .login-screen { background: radial-gradient(ellipse at top left, #25473d, var(--surface) 65%); }
 [data-bs-theme="dark"] .brand-logo { filter: brightness(0) invert(1); }
 .app-header { flex-wrap: wrap; }
+
+/* Logical direction for the Bootstrap utilities used by the application. */
+.app-sidebar { border-inline-end: 0; }
+@media (min-width: 992px) {
+  .app-sidebar { border-right: 0; border-inline-end: 1px solid var(--line); }
+}
+[dir="rtl"] :is(h1,h2,h3) { letter-spacing: normal; }
+[dir="rtl"] .ms-auto { margin-left: 0 !important; margin-right: auto !important; }
+[dir="rtl"] .me-2 { margin-right: 0 !important; margin-left: .5rem !important; }
+[dir="rtl"] .text-end { text-align: left !important; }
+[dir="rtl"] .form-select { background-position: left .75rem center; padding-left: 2.25rem; padding-right: .75rem; }
+[dir="rtl"] input:is([type="email"],[type="password"],[type="number"]) { direction: ltr; text-align: right; }
