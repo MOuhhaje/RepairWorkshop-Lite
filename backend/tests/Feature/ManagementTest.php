@@ -105,6 +105,19 @@ class ManagementTest extends TestCase
         $this->assertDatabaseMissing('parts', ['id' => $id]);
     }
 
+    public function test_part_update_cannot_use_another_parts_reference(): void
+    {
+        $this->actingAs($this->account('gerant'));
+        $data = $this->partData();
+        $part = Part::create($data);
+        $other = Part::create([...$data, 'reference' => 'ECR-002']);
+
+        $this->putJson("/api/parts/{$part->id}", [...$data, 'reference' => $other->reference])
+            ->assertUnprocessable()->assertJsonValidationErrors('reference');
+
+        $this->assertDatabaseHas('parts', ['id' => $part->id, 'reference' => 'ECR-001']);
+    }
+
     public function test_negative_stock_invalid_price_and_duplicate_reference_are_rejected(): void
     {
         $this->actingAs($this->account('gerant'));

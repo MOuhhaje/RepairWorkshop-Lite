@@ -28,7 +28,7 @@ class PartController extends Controller
 
     public function update(Request $request, Part $part)
     {
-        $part->update($this->validated($request));
+        $part->update($this->validated($request, $part));
 
         return $part->fresh();
     }
