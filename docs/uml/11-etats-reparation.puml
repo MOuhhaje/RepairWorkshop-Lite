@@ -1,0 +1,55 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam ArrowColor #46645B
+skinparam BackgroundColor #FFFFFF
+skinparam DefaultFontColor #0F172A
+skinparam RoundCorner 12
+skinparam sequence {
+  ParticipantBackgroundColor #EAF4EF
+  ParticipantBorderColor #1F6F5C
+  LifeLineBorderColor #879E95
+  GroupBorderColor #879E95
+}
+skinparam class {
+  BackgroundColor #F6F9F8
+  BorderColor #1F6F5C
+}
+skinparam usecase {
+  BackgroundColor #EAF4EF
+  BorderColor #1F6F5C
+}
+skinparam activity {
+  BackgroundColor #EAF4EF
+  BorderColor #1F6F5C
+  DiamondBackgroundColor #FFF5DD
+}
+title RepairFlow — États du dossier (RG08–RG19)
+[*] --> RECU : création
+RECU --> DIAGNOSTIC : affectation
+DIAGNOSTIC --> DIAGNOSTIC : réaffectation
+DIAGNOSTIC --> ATTENTE_DEVIS : diagnostic
+ATTENTE_DEVIS --> ATTENTE_ACCORD : devis soumis
+ATTENTE_ACCORD --> ACCEPTE : accord client
+ATTENTE_ACCORD --> ANNULE : refus client
+ACCEPTE --> EN_REPARATION : démarrer [stock suffisant]\n/ déduire pièces
+EN_REPARATION --> EN_TEST : terminer travaux
+EN_TEST --> REPARE : test réussi
+EN_TEST --> EN_REPARATION : reprendre\n/ aucune nouvelle déduction
+EN_TEST --> ECHEC : échec définitif
+REPARE --> REPARE : encaisser [total positif et exact]
+REPARE --> CLOTURE : restituer [test réussi, devis accepté,\npaiement exact ou total nul sans paiement]
+ANNULE --> CLOTURE : restituer sans frais
+ECHEC --> CLOTURE : restituer sans frais
+CLOTURE --> [*]
+note right of ACCEPTE
+  Stock insuffisant : refus 409,
+  état inchangé.
+end note
+note right of CLOTURE
+  closed_at renseigné.
+  test_result conservé.
+  Pas de réouverture.
+end note
+@enduml

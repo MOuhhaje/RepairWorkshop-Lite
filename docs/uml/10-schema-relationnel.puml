@@ -1,0 +1,129 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam ArrowColor #46645B
+skinparam BackgroundColor #FFFFFF
+skinparam DefaultFontColor #0F172A
+skinparam RoundCorner 12
+skinparam sequence {
+  ParticipantBackgroundColor #EAF4EF
+  ParticipantBorderColor #1F6F5C
+  LifeLineBorderColor #879E95
+  GroupBorderColor #879E95
+}
+skinparam class {
+  BackgroundColor #F6F9F8
+  BorderColor #1F6F5C
+}
+skinparam usecase {
+  BackgroundColor #EAF4EF
+  BorderColor #1F6F5C
+}
+skinparam activity {
+  BackgroundColor #EAF4EF
+  BorderColor #1F6F5C
+  DiamondBackgroundColor #FFF5DD
+}
+title RepairFlow — Schéma relationnel MySQL (tables métier)
+hide circle
+skinparam linetype ortho
+entity "users" as U {
+  * id : BIGINT UNSIGNED <<PK>>
+  --
+  * name : VARCHAR(255)
+  * email : VARCHAR(255) <<UQ>>
+  email_verified_at : TIMESTAMP NULL
+  * password : VARCHAR(255)
+  remember_token : VARCHAR(100) NULL
+  * role : VARCHAR(255) = client
+  * active : BOOLEAN = true
+  created_at : TIMESTAMP NULL
+  updated_at : TIMESTAMP NULL
+}
+entity "devices" as D {
+  * id : BIGINT UNSIGNED <<PK>>
+  --
+  * client_id : BIGINT UNSIGNED <<FK>>
+  * type : VARCHAR(80)
+  * brand : VARCHAR(100)
+  * model : VARCHAR(100)
+  serial_number : VARCHAR(150) NULL
+  created_at : TIMESTAMP NULL
+  updated_at : TIMESTAMP NULL
+}
+entity "repairs" as R {
+  * id : BIGINT UNSIGNED <<PK>>
+  --
+  * device_id : BIGINT UNSIGNED <<FK>>
+  technician_id : BIGINT UNSIGNED NULL <<FK>>
+  * description : TEXT
+  diagnosis : TEXT NULL
+  * status : VARCHAR(255) = RECU
+  test_result : VARCHAR(255) NULL
+  * received_at : TIMESTAMP
+  closed_at : TIMESTAMP NULL
+  created_at : TIMESTAMP NULL
+  updated_at : TIMESTAMP NULL
+}
+entity "quotes" as Q {
+  * id : BIGINT UNSIGNED <<PK>>
+  --
+  * repair_id : BIGINT UNSIGNED <<FK,UQ>>
+  * labor_cost : DECIMAL(10,2)
+  * status : VARCHAR(255)
+  * submitted_at : TIMESTAMP
+  decided_at : TIMESTAMP NULL
+  created_at : TIMESTAMP NULL
+  updated_at : TIMESTAMP NULL
+}
+entity "parts" as P {
+  * id : BIGINT UNSIGNED <<PK>>
+  --
+  * name : VARCHAR(150)
+  * reference : VARCHAR(80) <<UQ>>
+  * price : DECIMAL(10,2)
+  * quantity : INT UNSIGNED = 0
+  created_at : TIMESTAMP NULL
+  updated_at : TIMESTAMP NULL
+}
+entity "quote_items" as I {
+  * id : BIGINT UNSIGNED <<PK>>
+  --
+  * quote_id : BIGINT UNSIGNED <<FK>>
+  * part_id : BIGINT UNSIGNED <<FK>>
+  * quantity : INT UNSIGNED
+  * unit_price : DECIMAL(10,2)
+  created_at : TIMESTAMP NULL
+  updated_at : TIMESTAMP NULL
+}
+entity "payments" as M {
+  * id : BIGINT UNSIGNED <<PK>>
+  --
+  * repair_id : BIGINT UNSIGNED <<FK,UQ>>
+  * amount : DECIMAL(10,2)
+  * paid_at : TIMESTAMP
+  * received_by : BIGINT UNSIGNED <<FK>>
+  created_at : TIMESTAMP NULL
+  updated_at : TIMESTAMP NULL
+}
+U ||--o{ D : client_id
+U |o--o{ R : technician_id
+D ||--o{ R : device_id
+R ||--o| Q : repair_id
+Q ||--o{ I : quote_id
+P ||--o{ I : part_id
+R ||--o| M : repair_id
+U ||--o{ M : received_by
+note bottom of I
+  UNIQUE (quote_id, part_id)
+end note
+note bottom of R
+  INDEX (device_id, status)
+  Un dossier actif : contrôle applicatif,
+  pas de contrainte UNIQUE sur cet index.
+end note
+note bottom of Q
+  total calculé, non stocké.
+end note
+@enduml

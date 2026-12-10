@@ -1,0 +1,112 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam ArrowColor #46645B
+skinparam BackgroundColor #FFFFFF
+skinparam DefaultFontColor #0F172A
+skinparam RoundCorner 12
+skinparam sequence {
+  ParticipantBackgroundColor #EAF4EF
+  ParticipantBorderColor #1F6F5C
+  LifeLineBorderColor #879E95
+  GroupBorderColor #879E95
+}
+skinparam class {
+  BackgroundColor #F6F9F8
+  BorderColor #1F6F5C
+}
+skinparam usecase {
+  BackgroundColor #EAF4EF
+  BorderColor #1F6F5C
+}
+skinparam activity {
+  BackgroundColor #EAF4EF
+  BorderColor #1F6F5C
+  DiamondBackgroundColor #FFF5DD
+}
+title RepairFlow — Diagramme de classes métier
+hide empty members
+class "Utilisateur (User)" as User {
+  +id : bigint
+  +name : string
+  +email : string
+  -password : string
+  +role : string
+  +active : boolean
+}
+class "Appareil (Device)" as Device {
+  +id : bigint
+  +client_id : bigint
+  +type : string
+  +brand : string
+  +model : string
+  +serial_number : string [0..1]
+}
+class "Dossier (Repair)" as Repair {
+  +id : bigint
+  +device_id : bigint
+  +technician_id : bigint [0..1]
+  +description : text
+  +diagnosis : text [0..1]
+  +status : string
+  +test_result : string [0..1]
+  +received_at : datetime
+  +closed_at : datetime [0..1]
+}
+class "Devis (Quote)" as Quote {
+  +id : bigint
+  +repair_id : bigint
+  +labor_cost : decimal
+  +status : string
+  +submitted_at : datetime
+  +decided_at : datetime [0..1]
+  +/total : decimal
+  --
+  +getTotalAttribute() : string
+  {static} +cents(amount : string) : int
+  {static} +money(cents : int) : string
+}
+class "Ligne de devis (QuoteItem)" as Item {
+  +id : bigint
+  +quote_id : bigint
+  +part_id : bigint
+  +quantity : int
+  +unit_price : decimal
+}
+class "Pièce (Part)" as Part {
+  +id : bigint
+  +name : string
+  +reference : string
+  +price : decimal
+  +quantity : int
+}
+class "Paiement (Payment)" as Payment {
+  +id : bigint
+  +repair_id : bigint
+  +amount : decimal
+  +paid_at : datetime
+  +received_by : bigint
+}
+User "1" -- "0..*" Device : possède (client)
+User "0..1" -- "0..*" Repair : affectation (technicien)
+Device "1" -- "0..*" Repair : concerne
+Repair "1" -- "0..1" Quote : devis unique
+Quote "1" -- "0..*" Item : contient
+Part "1" -- "0..*" Item : référence
+Repair "1" -- "0..1" Payment : paiement unique
+User "1" -- "0..*" Payment : reçoit (gérant)
+note right of User
+  role : gerant, technicien, client
+  Un seul rôle par compte.
+  active = vrai par défaut.
+end note
+note bottom of Repair
+  Un seul dossier non clôturé
+  par appareil (RG08).
+end note
+note bottom of Quote
+  total dérivé, non stocké.
+  Prix unitaires historiques.
+end note
+@enduml

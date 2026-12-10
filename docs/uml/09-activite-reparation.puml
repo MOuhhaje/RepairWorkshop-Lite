@@ -1,0 +1,83 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam ArrowColor #46645B
+skinparam BackgroundColor #FFFFFF
+skinparam DefaultFontColor #0F172A
+skinparam RoundCorner 12
+skinparam sequence {
+  ParticipantBackgroundColor #EAF4EF
+  ParticipantBorderColor #1F6F5C
+  LifeLineBorderColor #879E95
+  GroupBorderColor #879E95
+}
+skinparam class {
+  BackgroundColor #F6F9F8
+  BorderColor #1F6F5C
+}
+skinparam usecase {
+  BackgroundColor #EAF4EF
+  BorderColor #1F6F5C
+}
+skinparam activity {
+  BackgroundColor #EAF4EF
+  BorderColor #1F6F5C
+  DiamondBackgroundColor #FFF5DD
+}
+title RepairFlow — Activité du cycle de réparation
+start
+:Gérant — Réceptionner appareil;
+if (Dossier actif existant ?) then (oui)
+  :Refuser la création;
+  stop
+else (non)
+  :Créer RECU;
+endif
+:Gérant — Affecter technicien;
+:DIAGNOSTIC;
+:Technicien — Saisir diagnostic;
+:ATTENTE_DEVIS;
+:Gérant — Soumettre devis;
+:ATTENTE_ACCORD;
+:Client — Décider;
+if (Devis accepté ?) then (non)
+  :ANNULE;
+  :Restitution sans frais;
+else (oui)
+  :ACCEPTE;
+  while (Stock insuffisant ?) is (oui)
+    :Refuser démarrage\nAucune déduction;
+    :Attendre stock suffisant et nouvelle tentative;
+  endwhile (non)
+  :Déduire pièces en transaction;
+  :EN_REPARATION;
+  repeat
+    :Technicien — Effectuer travaux;
+    :EN_TEST;
+    :Enregistrer résultat;
+    if (Reprise demandée ?) then (oui)
+      :EN_REPARATION\nSans nouvelle déduction;
+    endif
+  repeat while (Reprise demandée ?) is (oui) not (non)
+  if (Test réussi ?) then (oui)
+    :REPARE;
+    if (Total du devis positif ?) then (oui)
+      :Gérant — Saisir montant;
+      while (Paiement intégral non enregistré ?) is (oui)
+        :Refuser montant incorrect / restitution impayée;
+        :Attendre paiement exact;
+      endwhile (non)
+      :Paiement enregistré;
+    else (non)
+      :Aucun paiement requis;
+    endif
+  else (non)
+    :ECHEC;
+    :Restitution sans frais\nPièces consommées non recréditées;
+  endif
+endif
+:Gérant — Confirmer restitution;
+:CLOTURE et closed_at;
+stop
+@enduml

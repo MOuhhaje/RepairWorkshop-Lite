@@ -1,0 +1,60 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam ArrowColor #46645B
+skinparam BackgroundColor #FFFFFF
+skinparam DefaultFontColor #0F172A
+skinparam RoundCorner 12
+skinparam sequence {
+  ParticipantBackgroundColor #EAF4EF
+  ParticipantBorderColor #1F6F5C
+  LifeLineBorderColor #879E95
+  GroupBorderColor #879E95
+}
+skinparam class {
+  BackgroundColor #F6F9F8
+  BorderColor #1F6F5C
+}
+skinparam usecase {
+  BackgroundColor #EAF4EF
+  BorderColor #1F6F5C
+}
+skinparam activity {
+  BackgroundColor #EAF4EF
+  BorderColor #1F6F5C
+  DiamondBackgroundColor #FFF5DD
+}
+title BF16 — Prévisualisation et impression
+actor "Gérant / Client propriétaire" as U
+boundary "RepairDetail / RepairDocuments" as UI
+participant "Redux repairs" as R
+control RepairController as API
+database MySQL as DB
+participant "PrintDocument" as P
+participant "Navigateur" as B
+U -> UI : Ouvrir détail du dossier
+UI -> R : fetchRepair(id)
+R -> API : GET /api/repairs/{id}
+API -> DB : Lire dossier et vérifier accès
+alt Accès interdit
+  API --> R : 403
+  R --> UI : Erreur
+else Accès autorisé
+  API --> R : 200 Dossier et relations autorisées
+  R --> UI : Dossier
+  UI -> UI : availableDocuments(repair, role)
+  note right : Réception si received_at\nDevis si submitted_at\nReçu si paid_at\nRestitution si CLOTURE + closed_at
+  U -> UI : Sélectionner document disponible
+  UI -> P : repair, type, onBack
+  P -> P : Référence, données, langue,\nprix historiques et CSS A4
+  P --> U : Aperçu
+  U -> P : Imprimer / PDF
+  P -> B : window.print()
+  B --> U : Dialogue impression / enregistrement PDF
+end
+note over P,B
+  Lecture seule, aucun endpoint PDF,
+  aucune écriture en base.
+end note
+@enduml

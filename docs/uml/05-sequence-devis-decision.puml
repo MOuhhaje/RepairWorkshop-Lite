@@ -1,0 +1,76 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam ArrowColor #46645B
+skinparam BackgroundColor #FFFFFF
+skinparam DefaultFontColor #0F172A
+skinparam RoundCorner 12
+skinparam sequence {
+  ParticipantBackgroundColor #EAF4EF
+  ParticipantBorderColor #1F6F5C
+  LifeLineBorderColor #879E95
+  GroupBorderColor #879E95
+}
+skinparam class {
+  BackgroundColor #F6F9F8
+  BorderColor #1F6F5C
+}
+skinparam usecase {
+  BackgroundColor #EAF4EF
+  BorderColor #1F6F5C
+}
+skinparam activity {
+  BackgroundColor #EAF4EF
+  BorderColor #1F6F5C
+  DiamondBackgroundColor #FFF5DD
+}
+title BF08–BF09 — Soumission du devis et décision client
+actor Gérant as G
+actor Client as C
+boundary React as UI
+participant "Redux repairs" as R
+control RepairController as API
+database MySQL as DB
+G -> UI : Saisir main-d'œuvre et pièces
+UI -> R : changeRepair(quote)
+R -> API : POST /api/repairs/{id}/quote
+API -> API : Valider rôle et lignes du devis
+API -> DB : BEGIN ; verrouiller dossier
+API -> API : Exiger ATTENTE_DEVIS et devis absent
+API -> DB : Verrouiller pièces par id ; lire prix
+API -> API : Calculer total en centimes
+alt Données ou total invalides
+  API -> DB : ROLLBACK
+  API --> R : 409 / 422 Refus
+  R --> UI : Afficher erreur
+else Devis valide
+  API -> DB : Créer devis SOUMIS et lignes\navec prix historiques
+  API -> DB : ATTENTE_ACCORD ; COMMIT
+  API --> R : 200 Dossier avec devis
+  R --> UI : Afficher devis
+  C -> UI : Consulter son dossier
+  UI -> R : fetchRepair(id)
+  R -> API : GET /api/repairs/{id}
+  API -> DB : Vérifier propriétaire ; lire dossier
+  API --> R : 200 Dossier autorisé
+  R --> UI : Afficher devis
+  C -> UI : Accepter ou refuser
+  UI -> R : changeRepair(decision)
+  R -> API : POST /api/repairs/{id}/decision
+  API -> DB : BEGIN ; verrouiller dossier
+  API -> API : Contrôler propriétaire, ATTENTE_ACCORD\net devis SOUMIS
+  alt Accepter
+    API -> DB : Devis ACCEPTE, dossier ACCEPTE
+  else Refuser
+    API -> DB : Devis REFUSE, dossier ANNULE
+  end
+  API -> DB : Enregistrer decided_at ; COMMIT
+  API --> R : 200 Dossier actualisé
+  R --> UI : Afficher le nouvel état
+end
+note over API,DB
+  Aucune réservation ou déduction
+  de stock à la soumission/acceptation.
+end note
+@enduml

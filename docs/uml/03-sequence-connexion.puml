@@ -1,0 +1,66 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam ArrowColor #46645B
+skinparam BackgroundColor #FFFFFF
+skinparam DefaultFontColor #0F172A
+skinparam RoundCorner 12
+skinparam sequence {
+  ParticipantBackgroundColor #EAF4EF
+  ParticipantBorderColor #1F6F5C
+  LifeLineBorderColor #879E95
+  GroupBorderColor #879E95
+}
+skinparam class {
+  BackgroundColor #F6F9F8
+  BorderColor #1F6F5C
+}
+skinparam usecase {
+  BackgroundColor #EAF4EF
+  BorderColor #1F6F5C
+}
+skinparam activity {
+  BackgroundColor #EAF4EF
+  BorderColor #1F6F5C
+  DiamondBackgroundColor #FFF5DD
+}
+title BF01 — Connexion et compte actif
+actor Utilisateur as U
+boundary "Login.jsx" as UI
+participant "Axios / Sanctum" as API
+control "AuthController" as A
+database "MySQL" as DB
+participant "Redux auth" as R
+U -> UI : Saisir e-mail et mot de passe
+UI -> API : GET /sanctum/csrf-cookie
+API --> UI : Cookie CSRF
+UI -> API : POST /api/login
+API -> A : Session web, CSRF, throttle
+A -> A : Valider les champs
+A -> DB : Rechercher utilisateur et vérifier hash
+alt Identifiants incorrects
+  A --> API : 422 Identifiants incorrects
+  API --> UI : Erreur
+else Compte inactif
+  A -> A : Déconnecter, invalider session\net renouveler CSRF
+  A --> API : 422 Compte désactivé
+  API --> UI : Erreur
+else Identifiants valides et compte actif
+  A -> A : Régénérer la session
+  A --> API : 200 Connexion réussie
+  API --> UI : OK
+  UI -> R : dispatch(fetchUser())
+  R -> API : GET /api/user
+  API -> A : auth:sanctum + active
+  A --> API : id, name, email, role
+  API --> R : 200
+  R -> R : fulfilled : enregistrer utilisateur
+  R --> UI : Session chargée
+  UI --> U : Rediriger selon le rôle
+end
+note over UI,R
+  Mot de passe local au formulaire,
+  non transmis dans les actions Redux.
+end note
+@enduml

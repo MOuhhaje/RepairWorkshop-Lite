@@ -1,0 +1,94 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam ArrowColor #46645B
+skinparam BackgroundColor #FFFFFF
+skinparam DefaultFontColor #0F172A
+skinparam RoundCorner 12
+skinparam sequence {
+  ParticipantBackgroundColor #EAF4EF
+  ParticipantBorderColor #1F6F5C
+  LifeLineBorderColor #879E95
+  GroupBorderColor #879E95
+}
+skinparam class {
+  BackgroundColor #F6F9F8
+  BorderColor #1F6F5C
+}
+skinparam usecase {
+  BackgroundColor #EAF4EF
+  BorderColor #1F6F5C
+}
+skinparam activity {
+  BackgroundColor #EAF4EF
+  BorderColor #1F6F5C
+  DiamondBackgroundColor #FFF5DD
+}
+title RepairFlow — Cas d'utilisation (BF01–BF17)
+left to right direction
+actor "Utilisateur" as U
+actor "Gérant" as G
+actor "Technicien" as T
+actor "Client" as C
+U <|-- G
+U <|-- T
+U <|-- C
+rectangle "RepairWorkshop Lite" {
+  usecase "Se connecter / se déconnecter\nBF01" as Auth
+  usecase "Gérer langue et thème\nBF17" as Pref
+  usecase "Gérer les clients\nBF02" as Clients
+  usecase "Activer / désactiver\nun client" as Active
+  usecase "Gérer les appareils\nBF03" as Devices
+  usecase "Gérer les pièces\nBF04" as Parts
+  usecase "Réceptionner un appareil\nBF05" as Receive
+  usecase "Affecter un technicien\nBF06" as Assign
+  usecase "Saisir le diagnostic\nBF07" as Diagnose
+  usecase "Soumettre un devis\nBF08" as Quote
+  usecase "Calculer le total du devis" as Total
+  usecase "Accepter ou refuser\nson devis — BF09" as Decide
+  usecase "Démarrer la réparation\nBF10" as Start
+  usecase "Vérifier accord et stock" as Check
+  usecase "Déduire les pièces" as Deduct
+  usecase "Terminer les travaux\net enregistrer les tests — BF11" as Test
+  usecase "Enregistrer le paiement\nBF12" as Pay
+  usecase "Restituer et clôturer\nBF13" as Close
+  usecase "Vérifier les conditions\nde restitution" as CloseCheck
+  usecase "Consulter / filtrer les dossiers\nBF14" as Track
+  usecase "Consulter le tableau de bord\nBF15" as Dashboard
+  usecase "Prévisualiser et imprimer\nles documents — BF16" as Print
+}
+U -- Auth
+U -- Pref
+U -- Track
+G -- Clients
+G -- Active
+G -- Devices
+G -- Parts
+G -- Receive
+G -- Assign
+G -- Quote
+G -- Pay
+G -- Close
+G -- Dashboard
+G -- Print
+T -- Diagnose
+T -- Start
+T -- Test
+C -- Decide
+C -- Print
+Active ..> Clients : <<extend>>
+Quote ..> Total : <<include>>
+Start ..> Check : <<include>>
+Start ..> Deduct : <<include>>
+Close ..> CloseCheck : <<include>>
+note bottom of Track
+  Gérant : tous les dossiers
+  Technicien : dossiers affectés
+  Client : dossiers propres
+end note
+note bottom of Print
+  Réception, devis, paiement,
+  restitution selon événements.
+end note
+@enduml

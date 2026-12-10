@@ -1,0 +1,83 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam ArrowColor #46645B
+skinparam BackgroundColor #FFFFFF
+skinparam DefaultFontColor #0F172A
+skinparam RoundCorner 12
+skinparam sequence {
+  ParticipantBackgroundColor #EAF4EF
+  ParticipantBorderColor #1F6F5C
+  LifeLineBorderColor #879E95
+  GroupBorderColor #879E95
+}
+skinparam class {
+  BackgroundColor #F6F9F8
+  BorderColor #1F6F5C
+}
+skinparam usecase {
+  BackgroundColor #EAF4EF
+  BorderColor #1F6F5C
+}
+skinparam activity {
+  BackgroundColor #EAF4EF
+  BorderColor #1F6F5C
+  DiamondBackgroundColor #FFF5DD
+}
+title BF10–BF11 — Démarrage transactionnel et tests
+actor Technicien as T
+boundary React as UI
+participant "Redux repairs" as R
+control RepairController as API
+database MySQL as DB
+T -> UI : Démarrer réparation
+UI -> R : changeRepair(start)
+R -> API : POST /api/repairs/{id}/start
+API -> DB : BEGIN ; verrouiller dossier
+API -> API : Vérifier rôle et affectation
+API -> DB : Lire devis et lignes
+alt Devis non accepté
+  API -> DB : ROLLBACK
+  API --> R : 409 Devis non accepté
+  R --> UI : Afficher refus
+else Dossier hors ACCEPTE
+  API -> DB : ROLLBACK
+  API --> R : 409 Action impossible pour ce statut
+  R --> UI : Afficher refus
+else Dossier ACCEPTE
+  API -> DB : Verrouiller pièces par id
+  API -> API : Vérifier toutes les quantités
+  alt Stock insuffisant
+    API -> DB : ROLLBACK (aucune sortie)
+    API --> R : 409 Stock insuffisant
+    R --> UI : Afficher refus
+  else Stock suffisant
+    API -> DB : Décrémenter toutes les pièces
+    API -> DB : EN_REPARATION ; COMMIT
+    API --> R : 200
+    R --> UI : Afficher EN_REPARATION
+    loop Travaux et tests ; répéter uniquement si reprise
+      T -> UI : Terminer travaux
+      UI -> R : changeRepair(finish)
+      R -> API : POST /api/repairs/{id}/finish
+      API -> DB : Transaction : EN_TEST
+      API --> R : 200
+      R --> UI : Afficher EN_TEST
+      T -> UI : Enregistrer résultat
+      UI -> R : changeRepair(test)
+      R -> API : POST /api/repairs/{id}/test
+      alt reussi
+        API -> DB : REPARE, test_result = reussi
+      else reprendre
+        API -> DB : EN_REPARATION, test_result = echec
+        note right : Aucune nouvelle sortie de stock
+      else echec
+        API -> DB : ECHEC, test_result = echec
+      end
+      API --> R : 200
+      R --> UI : Afficher résultat
+    end
+  end
+end
+@enduml

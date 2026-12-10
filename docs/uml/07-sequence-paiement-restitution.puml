@@ -1,0 +1,72 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam ArrowColor #46645B
+skinparam BackgroundColor #FFFFFF
+skinparam DefaultFontColor #0F172A
+skinparam RoundCorner 12
+skinparam sequence {
+  ParticipantBackgroundColor #EAF4EF
+  ParticipantBorderColor #1F6F5C
+  LifeLineBorderColor #879E95
+  GroupBorderColor #879E95
+}
+skinparam class {
+  BackgroundColor #F6F9F8
+  BorderColor #1F6F5C
+}
+skinparam usecase {
+  BackgroundColor #EAF4EF
+  BorderColor #1F6F5C
+}
+skinparam activity {
+  BackgroundColor #EAF4EF
+  BorderColor #1F6F5C
+  DiamondBackgroundColor #FFF5DD
+}
+title BF12–BF13 — Encaissement et restitution
+actor Gérant as G
+boundary React as UI
+participant "Redux repairs" as R
+control RepairController as API
+database MySQL as DB
+opt Réparation réussie avec montant dû
+  G -> UI : Saisir montant reçu
+  UI -> R : changeRepair(pay)
+  R -> API : POST /api/repairs/{id}/pay
+  API -> DB : BEGIN ; verrou dossier ; lire devis et paiement
+  API -> API : Contrôler REPARE, test réussi,\ndevis accepté, paiement absent et total exact
+  alt Montant différent / paiement existant / état invalide
+    API -> DB : ROLLBACK
+    API --> R : 409 Refus métier
+    R --> UI : Afficher erreur
+  else Conditions satisfaites
+    API -> DB : Créer paiement (amount, paid_at, received_by)
+    API -> DB : COMMIT ; statut REPARE inchangé
+    API --> R : 200 Dossier avec paiement
+    R --> UI : Afficher payé
+  end
+end
+G -> UI : Confirmer restitution
+UI -> R : changeRepair(close)
+R -> API : POST /api/repairs/{id}/close
+API -> DB : BEGIN ; verrou dossier ; lire paiement
+alt REPARE
+  API -> DB : Lire devis
+  API -> API : Vérifier test réussi, devis accepté,\npaiement exact ou total nul sans paiement
+else ECHEC / ANNULE
+  API -> API : Vérifier absence de paiement
+else Autre état
+  API -> API : Refus de statut
+end
+alt Conditions non satisfaites
+  API -> DB : ROLLBACK
+  API --> R : 409 Restitution impossible / statut invalide
+  R --> UI : Afficher refus
+else Restitution autorisée
+  API -> DB : CLOTURE, closed_at = maintenant ; COMMIT
+  API --> R : 200 Dossier clôturé
+  R --> UI : Afficher clôture et bon de restitution
+end
+@enduml

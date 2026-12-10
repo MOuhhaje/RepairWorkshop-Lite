@@ -1,0 +1,67 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam ArrowColor #46645B
+skinparam BackgroundColor #FFFFFF
+skinparam DefaultFontColor #0F172A
+skinparam RoundCorner 12
+skinparam sequence {
+  ParticipantBackgroundColor #EAF4EF
+  ParticipantBorderColor #1F6F5C
+  LifeLineBorderColor #879E95
+  GroupBorderColor #879E95
+}
+skinparam class {
+  BackgroundColor #F6F9F8
+  BorderColor #1F6F5C
+}
+skinparam usecase {
+  BackgroundColor #EAF4EF
+  BorderColor #1F6F5C
+}
+skinparam activity {
+  BackgroundColor #EAF4EF
+  BorderColor #1F6F5C
+  DiamondBackgroundColor #FFF5DD
+}
+title BF05–BF07 — Réception, affectation et diagnostic
+actor Gérant as G
+actor Technicien as T
+boundary "React" as UI
+participant "Redux repairs" as R
+control "RepairController" as API
+database "MySQL" as DB
+G -> UI : Créer dossier (appareil, panne)
+UI -> R : createRepair(values)
+R -> API : POST /api/repairs
+API -> API : Auth + rôle gérant + validation
+API -> DB : BEGIN ; verrouiller appareil
+API -> DB : Chercher dossier non CLOTURE
+alt Dossier actif existant
+  API -> DB : ROLLBACK
+  API --> R : 409 Dossier actif déjà existant
+  R --> UI : Afficher le refus
+else Appareil disponible
+  API -> DB : Créer RECU, received_at ; COMMIT
+  API --> R : 201 Dossier créé
+  R --> UI : Afficher le détail
+  G -> UI : Choisir technicien
+  UI -> R : changeRepair(assign)
+  R -> API : POST /api/repairs/{id}/assign
+  API -> DB : Transaction, verrou dossier,\nétat RECU / DIAGNOSTIC
+  API -> DB : Affecter et passer DIAGNOSTIC
+  API --> R : 200 Dossier actualisé
+  T -> UI : Saisir diagnostic de son dossier
+  UI -> R : changeRepair(diagnosis)
+  R -> API : POST /api/repairs/{id}/diagnosis
+  API -> DB : Transaction, vérifier affectation\net état DIAGNOSTIC
+  API -> DB : Enregistrer diagnostic, ATTENTE_DEVIS
+  API --> R : 200 Dossier actualisé
+  R --> UI : Afficher ATTENTE_DEVIS
+end
+note over API,DB
+  Les contrôles de rôle, propriété,
+  validation et état s'appliquent à chaque mutation.
+end note
+@enduml
