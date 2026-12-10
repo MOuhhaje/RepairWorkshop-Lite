@@ -1,22 +1,49 @@
-import { Link, Route, Routes } from 'react-router-dom'
+import { useEffect } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { Link, Navigate, Route, Routes } from 'react-router-dom'
+import { fetchUser, homeForRole, selectAuth } from './store/authSlice'
 import Home from './pages/Home'
-import logo from './assets/logo.svg'
+import Login from './pages/Login'
+import ProtectedRoute from './components/ProtectedRoute'
+import Layout from './components/Layout'
 
 export default function App() {
+  const dispatch = useDispatch()
+  const { user, status, error } = useSelector(selectAuth)
+
+  useEffect(() => {
+    dispatch(fetchUser())
+  }, [dispatch])
+
+  if (status === 'idle' || (status === 'loading' && !user)) return (
+    <main className="container py-5" role="status"><span className="spinner-border spinner-border-sm me-2" />Chargement de la session…</main>
+  )
+  if (status === 'failed') return (
+    <main className="container py-5"><div className="alert alert-danger" role="alert">{error}</div>
+      <button className="btn btn-success" onClick={() => dispatch(fetchUser())}>Réessayer</button>
+    </main>
+  )
+
   return (
-    <>
-      <nav className="navbar bg-white border-bottom">
-        <div className="container">
-          <Link to="/" className="navbar-brand"><img src={logo} alt="RepairFlow" width="160" /></Link>
-          <span className="text-secondary small">Mini-projet M204</span>
-        </div>
-      </nav>
-      <main className="container py-5">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="*" element={<div><h1>Page introuvable</h1><Link to="/">Retour à l'accueil</Link></div>} />
-        </Routes>
-      </main>
-    </>
+    <Routes>
+      <Route path="/" element={<Navigate to={user ? homeForRole(user.role) : '/login'} replace />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/health" element={<main className="container py-5"><Home /><Link to="/">Accueil</Link></main>} />
+      <Route element={<ProtectedRoute />}>
+        <Route element={<Layout />}>
+          <Route element={<ProtectedRoute roles={['gerant']} />}>
+            <Route path="/dashboard" element={<><h1>Tableau de bord</h1><p>Les indicateurs seront ajoutés plus tard.</p></>} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['gerant', 'technicien']} />}>
+            <Route path="/repairs" element={<><h1>Réparations</h1><p>La liste sera ajoutée à la phase réparations.</p></>} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['client']} />}>
+            <Route path="/my-repairs" element={<><h1>Mes réparations</h1><p>Le suivi sera ajouté à la phase réparations.</p></>} />
+          </Route>
+        </Route>
+      </Route>
+      <Route path="/403" element={<main className="container py-5"><h1>Accès interdit</h1><Link to="/">Accueil</Link></main>} />
+      <Route path="*" element={<main className="container py-5"><h1>Page introuvable</h1><Link to="/">Retour à l'accueil</Link></main>} />
+    </Routes>
   )
 }
