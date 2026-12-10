@@ -26,7 +26,7 @@ Légende : « confirmé » = résultat communiqué par le développeur ; « impl
 - [ ] Déploiement public et F5 sur route interne : bloqué par les avis de sécurité React Router v6 ; obtenir une solution sécurisée compatible ou une dérogation du formateur.
 - [ ] Au moins 20 commits répartis sur la période : 47 commits observés sur main au commit 5a0ee0c, tous datés du 10/12/2026 ; le nombre est atteint mais la répartition dans le temps n'est pas démontrée. Ne pas fabriquer l'historique.
 - [x] Document de conception final produit séparément en PDF/Word (6 pages). Rubrique organisation actualisée.
-- [ ] README : neuf rubriques rédigées, contribution individuelle confirmée ; ajouter les trois captures réelles.
+- [x] README : neuf rubriques rédigées, contribution individuelle confirmée ; cinq captures réelles intégrées.
 - [x] [Bilan chiffré](bilan-chiffre.md) : mesures du dépôt, 28 h estimées, contribution et retour d'expérience validés par Oussama MOUHHAJE.
 - [x] Travail individuel : Oussama MOUHHAJE, ensemble des tâches, 28 heures estimées.
 

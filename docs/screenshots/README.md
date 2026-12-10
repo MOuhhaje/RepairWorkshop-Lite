@@ -1,21 +1,13 @@
-# Captures réelles pour le README (OFPPT §4.4)
+# Captures réelles — RepairWorkshop Lite
 
-Démarrer MySQL, Laravel et Vite selon le README racine. Utiliser les comptes et données fictives, thème clair, français et une fenêtre suffisamment large. Préparer un jeu de dossiers comprenant différents états et au moins un paiement enregistré.
+Captures fournies par Oussama MOUHHAJE, recadrées pour retirer les onglets et la barre d’adresse. Interface anglaise, données fictives, résolution 1920 × 877 px. Aucune modification du contenu applicatif.
 
-| Nom du fichier | Écran à capturer | Vérification |
+| Fichier | Écran | Éléments visibles |
 |---|---|---|
-| dashboard.png | /dashboard | 4 KPI visibles, dossiers récents |
-| repairs.png | /repairs | Recherche, statut et type combinés ; résultat |
-| repair-detail.png | /repairs/{id} | Devis et actions disponibles |
+| login.png | /login | Connexion, langue, thème |
+| dashboard.png | /dashboard | Gérant, quatre KPI, dossier récent |
+| repairs.png | /repairs | Technicien, liste et filtres |
+| my-repairs.png | /my-repairs | Client, liste et filtres |
+| repair-detail.png | /my-repairs/1 | Détail, devis accepté, paiement, quatre documents |
 
-Sous Windows, utiliser Win+Maj+S et enregistrer les images en PNG. Éviter d'afficher des données réelles, mots de passe, jetons de session ou informations privées.
-
-Lorsque les fichiers existent, ajouter dans la section 2 du README racine les trois lignes :
-
-```markdown
-![Tableau de bord](docs/screenshots/dashboard.png)
-![Liste des réparations et filtres](docs/screenshots/repairs.png)
-![Détail du dossier](docs/screenshots/repair-detail.png)
-```
-
-Vérifier les images dans GitHub, puis les committer. Une capture de devis imprimable ou une vue arabe RTL peut compléter ces trois images, sans les remplacer par des maquettes.
+Le détail est partiellement défilé dans la capture originale. Les filtres sont visibles mais non activés. Ces images ne démontrent pas l'accès en ligne ni l'exhaustivité des tests. Les captures complémentaires (filtres actifs dans l'URL, devis imprimable, thème sombre et RTL) sont facultatives pour le minimum de trois captures.

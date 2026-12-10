@@ -8,15 +8,29 @@ Trois espaces (gérant, technicien, client) permettent de gérer ou suivre le cy
 
 ## 2. Captures d'écran
 
-Trois captures réelles sont requises par le cahier des charges. Elles ne sont pas encore présentes dans le dépôt ; ne pas confondre les maquettes de conception avec des captures d'application.
+Cinq captures réelles de l'application locale, avec données de démonstration et interface anglaise. Seule la barre du navigateur a été retirée par recadrage. Les captures ne constituent pas une preuve de déploiement public.
 
-| Capture à réaliser | Écran | Contenu attendu |
-|---|---|---|
-| dashboard.png | /dashboard | Quatre KPI et dossiers récents |
-| repairs.png | /repairs | Liste avec recherche et deux filtres combinés |
-| repair-detail.png | /repairs/:id | Dossier avec devis, état et actions autorisées |
+### Connexion
 
-Enregistrer les PNG dans `docs/screenshots/` avec des données fictives, puis insérer les trois images Markdown dans cette section. Voir [instructions de capture](docs/screenshots/README.md).
+![Écran de connexion](docs/screenshots/login.png)
+
+### Gérant — tableau de bord
+
+![Tableau de bord et quatre KPI](docs/screenshots/dashboard.png)
+
+### Technicien — réparations affectées
+
+![Liste des réparations du technicien](docs/screenshots/repairs.png)
+
+### Client — suivi des réparations
+
+![Liste des réparations du client](docs/screenshots/my-repairs.png)
+
+### Client — détail du dossier
+
+![Détail du dossier, devis, paiement et documents](docs/screenshots/repair-detail.png)
+
+Les champs de recherche et les deux filtres sont visibles ; leur combinaison et le partage de l'URL restent à démontrer pendant la soutenance.
 
 ## 3. Installation
 
@@ -171,7 +185,7 @@ Les difficultés principales ont concerné l'installation, la compatibilité des
 
 ---
 
-Livraison : lien du dépôt, document de conception de six pages produit séparément en PDF et Word, README et bilan. Les trois captures réelles et l'URL de déploiement restent à compléter. La version paginée du document de conception est synchronisée avec la contribution individuelle.
+Livraison : lien du dépôt, document de conception de six pages produit séparément en PDF et Word, README et bilan. Les cinq captures réelles sont intégrées ; l'URL de déploiement reste à compléter. La version paginée du document de conception est synchronisée avec la contribution individuelle.
 
 ## Préparation de la livraison
 
