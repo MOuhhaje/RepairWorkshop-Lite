@@ -190,3 +190,11 @@ Livraison : lien du dépôt, document de conception de six pages produit sépar�
 ## Préparation de la livraison
 
 [Guide de soutenance de 15 minutes](docs/soutenance.md) · [Préparation du déploiement et blocage de sécurité](docs/deploiement.md). Ces documents sont des guides de vérification, pas des preuves que les actions ont déjà été exécutées.
+
+## Livrables finaux
+
+- [Document de conception — PDF](docs/livrables/RepairWorkshop_Lite_Conception_remise.pdf)
+- [Document de conception — Word](docs/livrables/RepairWorkshop_Lite_Conception_remise.docx)
+- [Présentation de soutenance — PowerPoint](docs/livrables/RepairWorkshop_Lite_Soutenance.pptx)
+- [Présentation de soutenance — PDF](docs/livrables/RepairWorkshop_Lite_Soutenance.pdf)
+- [Guide personnel de soutenance — PDF](docs/livrables/RepairWorkshop_Lite_Guide_Soutenance.pdf)
