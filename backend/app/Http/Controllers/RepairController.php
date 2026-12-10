@@ -18,7 +18,7 @@ class RepairController extends Controller
     public function index(Request $request)
     {
         $user = $request->user();
-        $query = Repair::with(self::RELATIONS)->latest('id');
+        $query = Repair::with($this->relations($user))->latest('id');
         if ($user->role === 'technicien') {
             $query->where('technician_id', $user->id);
         } elseif ($user->role === 'client') {
@@ -45,14 +45,14 @@ class RepairController extends Controller
             abort_if(Repair::where('device_id', $device->id)->where('status', '!=', 'CLOTURE')->exists(),
                 409, 'Dossier actif déjà existant.');
             $repair = Repair::create([...$data, 'status' => 'RECU', 'received_at' => now()]);
-            return response()->json($repair->load(self::RELATIONS), 201);
+            return response()->json($repair->load([...self::RELATIONS, 'payment']), 201);
         });
     }
 
     public function show(Request $request, Repair $repair)
     {
         $this->authorizeRead($request->user(), $repair);
-        return $repair->load(self::RELATIONS);
+        return $repair->load($this->relations($request->user()));
     }
 
     public function assign(Request $request, Repair $repair)
@@ -162,12 +162,64 @@ class RepairController extends Controller
         });
     }
 
+    public function pay(Request $request, Repair $repair)
+    {
+        $data = $request->validate([
+            'amount' => ['required', 'numeric', 'decimal:0,2', 'min:0.01', 'max:99999999.99'],
+        ]);
+
+        return $this->change($repair, function (Repair $locked) use ($request, $data) {
+            abort_if($locked->payment()->exists(), 409, 'Paiement déjà enregistré.');
+            $this->requireStatus($locked, ['REPARE']);
+            $quote = $locked->quote()->with('items')->first();
+            abort_unless($locked->test_result === 'reussi' && $quote?->status === 'ACCEPTE',
+                409, 'Paiement impossible : réparation non validée.');
+            $total = Quote::cents($quote->total);
+            abort_if($total === 0, 409, 'Aucun paiement requis.');
+            abort_unless(Quote::cents((string) $data['amount']) === $total, 409, 'Montant incorrect.');
+
+            $locked->payment()->create([
+                'amount' => $quote->total,
+                'paid_at' => now(),
+                'received_by' => $request->user()->id,
+            ]);
+        });
+    }
+
+    public function close(Repair $repair)
+    {
+        return $this->change($repair, function (Repair $locked) {
+            $this->requireStatus($locked, ['REPARE', 'ECHEC', 'ANNULE']);
+            $payment = $locked->payment()->first();
+
+            if ($locked->status === 'REPARE') {
+                $quote = $locked->quote()->with('items')->first();
+                abort_unless($locked->test_result === 'reussi' && $quote?->status === 'ACCEPTE',
+                    409, 'Restitution impossible : test ou devis non validé.');
+                $total = Quote::cents($quote->total);
+                abort_unless($total === 0 ? $payment === null : ($payment && Quote::cents($payment->amount) === $total),
+                    409, 'Restitution impossible : paiement intégral requis.');
+            } else {
+                abort_if($payment !== null, 409, 'Restitution sans frais impossible : paiement existant.');
+            }
+
+            $locked->update(['status' => 'CLOTURE', 'closed_at' => now()]);
+        });
+    }
+
+    private function relations(User $user): array
+    {
+        return $user->role === 'technicien'
+            ? self::RELATIONS
+            : [...self::RELATIONS, 'payment'];
+    }
+
     private function change(Repair $repair, callable $action): Repair
     {
         return DB::transaction(function () use ($repair, $action) {
             $locked = Repair::lockForUpdate()->findOrFail($repair->id);
             $action($locked);
-            return $locked->load(self::RELATIONS);
+            return $locked->load($this->relations(request()->user()));
         });
     }
 

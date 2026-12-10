@@ -28,6 +28,8 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/repairs', [RepairController::class, 'store']);
         Route::post('/repairs/{repair}/assign', [RepairController::class, 'assign']);
         Route::post('/repairs/{repair}/quote', [RepairController::class, 'submitQuote']);
+        Route::post('/repairs/{repair}/pay', [RepairController::class, 'pay']);
+        Route::post('/repairs/{repair}/close', [RepairController::class, 'close']);
         Route::get('/dashboard/access', fn () => response()->json(['allowed' => true]));
         Route::apiResource('clients', ClientController::class)->except('destroy');
         Route::apiResource('devices', DeviceController::class);
