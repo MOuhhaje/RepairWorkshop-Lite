@@ -1,0 +1,49 @@
+import { useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { Navigate } from 'react-router-dom'
+import axios from 'axios'
+import api from '../api'
+import { fetchUser, homeForRole, selectAuth } from '../store/authSlice'
+import logo from '../assets/logo.svg'
+
+export default function Login() {
+  const dispatch = useDispatch()
+  const { user } = useSelector(selectAuth)
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+
+  if (user) return <Navigate to={homeForRole(user.role)} replace />
+
+  async function submit(event) {
+    event.preventDefault()
+    setBusy(true)
+    setError('')
+    try {
+      await axios.get('/sanctum/csrf-cookie', { withCredentials: true, headers: { Accept: 'application/json' } })
+      await api.post('/login', { email, password })
+      setPassword('')
+      await dispatch(fetchUser()).unwrap()
+    } catch (err) {
+      setError(err.response?.data?.errors?.email?.[0] ?? err.response?.data?.message ?? (typeof err === 'string' ? err : 'Connexion impossible.'))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <main className="container py-5">
+      <form className="card shadow-sm p-4 mx-auto connection-card" onSubmit={submit}>
+        <img className="mb-4 align-self-start" src={logo} alt="RepairFlow" width="180" />
+        <h1 className="h4">Connexion</h1>
+        {error && <div className="alert alert-danger" role="alert">{error}</div>}
+        <label htmlFor="email" className="form-label">Adresse e-mail</label>
+        <input id="email" type="email" className="form-control mb-3" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} required />
+        <label htmlFor="password" className="form-label">Mot de passe</label>
+        <input id="password" type="password" className="form-control mb-3" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} required />
+        <button className="btn btn-success" disabled={busy}>{busy ? 'Connexion…' : 'Se connecter'}</button>
+      </form>
+    </main>
+  )
+}
