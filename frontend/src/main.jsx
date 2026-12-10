@@ -6,11 +6,12 @@ import 'bootstrap/dist/css/bootstrap.min.css'
 import './style.css'
 import { store } from './store/store'
 import App from './App'
+import { PreferencesProvider } from './preferences'
 
 createRoot(document.getElementById('root')).render(
   <Provider store={store}>
     <BrowserRouter>
-      <App />
+      <PreferencesProvider><App /></PreferencesProvider>
     </BrowserRouter>
   </Provider>,
 )

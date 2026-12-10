@@ -72,3 +72,33 @@ h1, h2, h3 { letter-spacing: -.025em; font-weight: 650; }
   .app-nav .nav-link { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+
+/* The same Bootstrap components adapt to both palettes. */
+[data-bs-theme="dark"] {
+  --brand: #28816b;
+  --brand-dark: #86d7b9;
+  --ink: #e4ebe9;
+  --muted: #a8b8b4;
+  --surface: #111b1b;
+  --line: #344643;
+  --bs-body-bg: var(--surface);
+  --bs-body-color: var(--ink);
+  --bs-secondary-color: var(--muted);
+  --bs-border-color: var(--line);
+  --bs-link-color: #86d7b9;
+  --bs-link-hover-color: #b0eed5;
+  --bs-success-rgb: 134,215,185;
+}
+[data-bs-theme="dark"] :is(.card,.data-table,.app-sidebar,.app-header,.state-panel,.form-control,.form-select) { background-color: #1b2928; color: var(--ink); }
+[data-bs-theme="dark"] .table { --bs-table-bg: #1b2928; --bs-table-color: var(--ink); --bs-table-hover-bg: #253634; --bs-table-hover-color: var(--ink); }
+[data-bs-theme="dark"] .table th { background: #243532; color: #c2d2cd; }
+[data-bs-theme="dark"] .app-nav .nav-link { color: var(--muted); }
+[data-bs-theme="dark"] .app-nav .nav-link:hover,
+[data-bs-theme="dark"] .app-nav .nav-link.active,
+[data-bs-theme="dark"] .avatar { background: #25473d; color: #a8e4cc; }
+[data-bs-theme="dark"] .btn-success { --bs-btn-hover-bg: #1f6f5c; --bs-btn-hover-border-color: #1f6f5c; --bs-btn-active-bg: #1f6f5c; --bs-btn-active-border-color: #1f6f5c; }
+[data-bs-theme="dark"] .btn-outline-success { --bs-btn-color: #86d7b9; --bs-btn-border-color: #86d7b9; --bs-btn-hover-color: #fff; }
+[data-bs-theme="dark"] .btn-outline-secondary { --bs-btn-color: #b5c5c0; --bs-btn-border-color: #657b75; }
+[data-bs-theme="dark"] .login-screen { background: radial-gradient(ellipse at top left, #25473d, var(--surface) 65%); }
+[data-bs-theme="dark"] .brand-logo { filter: brightness(0) invert(1); }
+.app-header { flex-wrap: wrap; }

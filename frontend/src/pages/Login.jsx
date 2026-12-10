@@ -5,6 +5,7 @@ import axios from 'axios'
 import api from '../api'
 import { fetchUser, homeForRole, selectAuth } from '../store/authSlice'
 import logo from '../assets/logo.svg'
+import Preferences from '../components/Preferences'
 
 export default function Login() {
   const dispatch = useDispatch()
@@ -35,7 +36,8 @@ export default function Login() {
   return (
     <main className="login-screen">
       <form className="card p-4 p-sm-5 connection-card" onSubmit={submit}>
-        <img className="mb-4 align-self-start" src={logo} alt="RepairFlow" width="180" />
+        <div className="d-flex justify-content-end mb-3"><Preferences /></div>
+        <img className="brand-logo mb-4 align-self-start" src={logo} alt="RepairFlow" width="180" />
         <h1 className="h3 mb-2">Connexion</h1>
         <p className="text-secondary mb-4">Accédez à votre espace RepairFlow.</p>
         {error && <div className="alert alert-danger" role="alert">{error}</div>}
