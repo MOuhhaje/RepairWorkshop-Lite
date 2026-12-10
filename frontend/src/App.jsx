@@ -4,6 +4,9 @@ import { Link, Navigate, Route, Routes } from 'react-router-dom'
 import { fetchUser, homeForRole, selectAuth } from './store/authSlice'
 import Home from './pages/Home'
 import Login from './pages/Login'
+import Clients from './pages/Clients'
+import Devices from './pages/Devices'
+import Parts from './pages/Parts'
 import ProtectedRoute from './components/ProtectedRoute'
 import Layout from './components/Layout'
 
@@ -32,6 +35,9 @@ export default function App() {
       <Route element={<ProtectedRoute />}>
         <Route element={<Layout />}>
           <Route element={<ProtectedRoute roles={['gerant']} />}>
+            <Route path="/clients" element={<Clients />} />
+            <Route path="/devices" element={<Devices />} />
+            <Route path="/parts" element={<Parts />} />
             <Route path="/dashboard" element={<><h1>Tableau de bord</h1><p>Les indicateurs seront ajoutés plus tard.</p></>} />
           </Route>
           <Route element={<ProtectedRoute roles={['gerant', 'technicien']} />}>
