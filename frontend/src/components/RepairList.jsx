@@ -2,6 +2,8 @@ import { useDispatch, useSelector } from 'react-redux'
 import { useLocation, useNavigate } from 'react-router-dom'
 import PageHeader from './PageHeader'
 import RepairTable from './RepairTable'
+import Feedback from './Feedback'
+import useAsyncAction from '../hooks/useAsyncAction'
 import { useState } from 'react'
 import DataState from './DataState'
 import useLoadData from '../hooks/useLoadData'
@@ -15,25 +17,21 @@ function CreateRepair() {
   const devices = useLoadData(selectDevices, fetchDevices)
   const [deviceId, setDeviceId] = useState('')
   const [description, setDescription] = useState('')
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
+  const { busy, error, run } = useAsyncAction()
 
-  async function submit(event) {
+  function submit(event) {
     event.preventDefault()
-    setBusy(true)
-    setError('')
-    try {
+    return run(async () => {
       const item = await dispatch(createRepair({ device_id: deviceId, description })).unwrap()
       navigate('/repairs/' + item.id)
-    } catch (err) { setError(typeof err === 'string' ? err : 'Création impossible.') }
-    finally { setBusy(false) }
+    })
   }
 
   return <div className="card p-3 mb-4">
     <h2 className="h5">Nouveau dossier</h2>
     <DataState status={devices.status} error={devices.error} empty={!devices.items.length} onRetry={() => devices.reload().catch(() => {})}>
       <form onSubmit={submit}>
-        {error && <div className="alert alert-danger" role="alert">{error}</div>}
+        <Feedback error={error} />
         <label htmlFor="device" className="form-label">Appareil</label>
         <select id="device" className="form-select mb-3" required value={deviceId} onChange={e => setDeviceId(e.target.value)} disabled={busy}>
           <option value="">Sélectionner</option>
@@ -59,8 +57,8 @@ export default function RepairList({ title, basePath, canCreate, filters, setFil
     </PageHeader>
     {canCreate && creating && <CreateRepair />}
     <div className="card p-3 mb-3">
-    <div className="row g-3">
-      <div className="col-md-6"><label className="form-label" htmlFor="q">Recherche</label><input id="q" className="form-control" value={filters.q} onChange={e => setFilter('q', e.target.value)} /></div>
+      <div className="row g-3">
+      <div className="col-md-6"><label className="form-label" htmlFor="q">Recherche</label><input id="q" className="form-control" placeholder="Appareil, client, dossier…" value={filters.q} onChange={e => setFilter('q', e.target.value)} /></div>
       <div className="col-md-3"><label className="form-label" htmlFor="status">Statut</label>
         <select id="status" className="form-select" value={filters.status} onChange={e => setFilter('status', e.target.value)}>
           <option value="">Tous</option>

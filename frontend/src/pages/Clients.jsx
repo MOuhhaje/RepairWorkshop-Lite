@@ -25,5 +25,5 @@ export default function Clients() {
     await data.reload().catch(() => {})
   }
 
-  return <CrudPage title="Clients" data={data} fields={fields} columns={columns} onSave={save} />
+  return <CrudPage title="Clients" description="Gérez les comptes clients et leurs coordonnées." data={data} fields={fields} columns={columns} onSave={save} />
 }

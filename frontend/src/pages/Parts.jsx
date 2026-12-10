@@ -20,7 +20,7 @@ export default function Parts() {
   const dispatch = useDispatch()
   const data = useLoadData(selectParts, fetchParts)
 
-  return <CrudPage title="Pièces détachées" data={data} fields={fields} columns={columns}
+  return <CrudPage title="Pièces détachées" description="Gérez les références, les prix et les quantités en stock." data={data} fields={fields} columns={columns}
     onSave={(id, values) => dispatch(id ? updatePart({ id, values }) : createPart(values)).unwrap()}
     onDelete={id => dispatch(deletePart(id)).unwrap()} />
 }

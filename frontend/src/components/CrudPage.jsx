@@ -1,102 +1,94 @@
 import { useState } from 'react'
 import DataState from './DataState'
+import DataTable from './DataTable'
+import PageHeader from './PageHeader'
+import Feedback from './Feedback'
+import useAsyncAction from '../hooks/useAsyncAction'
 
-export default function CrudPage({ title, data, columns, fields, onSave, onDelete, createDisabled = false, children }) {
+function Field({ field, value, onChange, disabled }) {
+  const { name, label, options, required = true, type = 'text', min, max, step, minLength, maxLength } = field
+  const props = { id: name, required, disabled, value, onChange: event => onChange(event.target.value) }
+  return <div className="col-md-6">
+    <label className="form-label" htmlFor={name}>{label}</label>
+    {options ? <select {...props} className="form-select">
+      <option value="">Sélectionner</option>
+      {options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+    </select> : <input {...props} className="form-control" type={type} min={min} max={max}
+      step={step} minLength={minLength} maxLength={maxLength} autoComplete={type === 'password' ? 'new-password' : undefined} />}
+  </div>
+}
+
+export default function CrudPage({ title, description, data, columns, fields, onSave, onDelete, createDisabled = false, children }) {
   const [query, setQuery] = useState('')
   const [editing, setEditing] = useState(null)
   const [values, setValues] = useState({})
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
-  const [message, setMessage] = useState('')
+  const { busy, error, message, clear, run } = useAsyncAction()
+  const search = query.trim().toLowerCase()
   const visible = data.items.filter(item => columns.some(column =>
-    String(column.value(item) ?? '').toLowerCase().includes(query.trim().toLowerCase())
+    String(column.value(item) ?? '').toLowerCase().includes(search)
   ))
   const activeFields = fields.filter(field => !field.createOnly || !editing?.id)
+  const disabled = busy || createDisabled
 
   function open(item = {}) {
+    clear()
     setEditing(item)
     setValues(Object.fromEntries(fields.map(field => [field.name, field.createOnly ? '' : item[field.name] ?? field.defaultValue ?? ''])))
-    setError('')
-    setMessage('')
   }
 
-  async function save(event) {
+  function close() {
+    setEditing(null)
+    setValues({})
+  }
+
+  function save(event) {
     event.preventDefault()
-    setBusy(true)
-    setError('')
-    setMessage('')
-    try {
-      const payload = Object.fromEntries(activeFields.map(field => [field.name, values[field.name]]))
+    const payload = Object.fromEntries(activeFields.map(field => [field.name, values[field.name]]))
+    return run(async () => {
       await onSave(editing.id, payload)
-      setValues({})
-      setEditing(null)
-      setMessage('Enregistrement effectué.')
-    } catch (err) {
-      setError(typeof err === 'string' ? err : err.response?.data?.message || 'Enregistrement impossible.')
-    } finally {
-      setBusy(false)
-    }
+      close()
+    }, 'Enregistrement effectué.')
   }
 
-  async function remove(item) {
-    if (!window.confirm('Confirmer la suppression ?')) return
-    setBusy(true)
-    setError('')
-    setMessage('')
-    try {
+  function remove(item) {
+    if (!window.confirm('Confirmer la suppression de cet élément ?')) return
+    return run(async () => {
       await onDelete(item.id)
-      if (editing?.id === item.id) { setEditing(null); setValues({}) }
-      setMessage('Suppression effectuée.')
-    } catch (err) {
-      setError(typeof err === 'string' ? err : 'Suppression impossible.')
-    } finally {
-      setBusy(false)
-    }
+      if (editing?.id === item.id) close()
+    }, 'Suppression effectuée.')
   }
 
-  return (
-    <section>
-      <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-        <h1 className="h3 mb-0">{title}</h1>
-        <button className="btn btn-success" disabled={busy || createDisabled || data.status !== 'succeeded'} onClick={() => open()}>+ Ajouter</button>
+  return <section>
+    <PageHeader title={title} description={description}>
+      <button className="btn btn-success" disabled={disabled || data.status !== 'succeeded'} onClick={() => open()}>+ Ajouter</button>
+    </PageHeader>
+    {children}
+    <Feedback error={error} message={message} />
+    {editing && <form className="card p-3 p-md-4 mb-4" onSubmit={save}>
+      <h2 className="h5 mb-3">{editing.id ? 'Modifier les informations' : 'Ajouter un élément'}</h2>
+      <div className="row g-3 mb-4">
+        {activeFields.map(field => <Field key={field.name} field={field} value={values[field.name]} disabled={busy}
+          onChange={value => setValues(old => ({ ...old, [field.name]: value }))} />)}
       </div>
-      {children}
-      {error && <div className="alert alert-danger" role="alert">{error}</div>}
-      {message && <div className="alert alert-success" role="status">{message}</div>}
-      {editing && <form className="card p-3 mb-4" onSubmit={save}>
-        <h2 className="h5">{editing.id ? 'Modifier' : 'Ajouter'}</h2>
-        <div className="row g-3 mb-3">
-          {activeFields.map(field => <div className="col-md-6" key={field.name}>
-            <label className="form-label" htmlFor={field.name}>{field.label}</label>
-            {field.options ? <select id={field.name} className="form-select" required={field.required !== false} disabled={busy} value={values[field.name]} onChange={event => setValues(old => ({ ...old, [field.name]: event.target.value }))}>
-              <option value="">Sélectionner</option>
-              {field.options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
-            </select> : <input id={field.name} className="form-control" type={field.type || 'text'} required={field.required !== false} disabled={busy}
-              min={field.min} max={field.max} step={field.step} minLength={field.minLength} maxLength={field.maxLength} autoComplete={field.type === 'password' ? 'new-password' : undefined}
-              value={values[field.name]} onChange={event => setValues(old => ({ ...old, [field.name]: event.target.value }))} />}
-          </div>)}
-        </div>
-        <div className="d-flex gap-2">
-          <button className="btn btn-success" disabled={busy || createDisabled}>{busy ? 'Enregistrement…' : 'Enregistrer'}</button>
-          <button type="button" className="btn btn-outline-secondary" disabled={busy} onClick={() => { setEditing(null); setValues({}); setError('') }}>Annuler</button>
-        </div>
-      </form>}
+      <div className="d-flex gap-2 justify-content-end">
+        <button type="button" className="btn btn-outline-secondary" disabled={busy} onClick={() => { close(); clear() }}>Annuler</button>
+        <button className="btn btn-success" disabled={disabled}>{busy ? 'Enregistrement…' : 'Enregistrer'}</button>
+      </div>
+    </form>}
+    <div className="card p-3 mb-3">
       <label htmlFor="search" className="form-label">Rechercher</label>
-      <input id="search" className="form-control mb-3" placeholder="Rechercher dans la liste" value={query} onChange={event => setQuery(event.target.value)} />
-      <DataState status={data.status} error={data.error} onRetry={() => data.reload().catch(() => {})} empty={!visible.length}>
-        <div className="table-responsive bg-white border rounded">
-          <table className="table table-hover align-middle mb-0">
-            <thead><tr>{columns.map(column => <th scope="col" key={column.label}>{column.label}</th>)}<th scope="col">Actions</th></tr></thead>
-            <tbody>{visible.map(item => <tr key={item.id}>
-              {columns.map(column => <td key={column.label}>{column.value(item) ?? '—'}</td>)}
-              <td><div className="d-flex gap-2">
-                <button className="btn btn-outline-secondary btn-sm" disabled={busy || createDisabled} onClick={() => open(item)}>Modifier</button>
-                {onDelete && <button className="btn btn-outline-danger btn-sm" disabled={busy} onClick={() => remove(item)}>Supprimer</button>}
-              </div></td>
-            </tr>)}</tbody>
-          </table>
-        </div>
-      </DataState>
-    </section>
-  )
+      <div className="d-flex gap-2">
+        <input id="search" type="search" className="form-control" placeholder="Rechercher dans la liste…" value={query} onChange={event => setQuery(event.target.value)} />
+        <button className="btn btn-outline-secondary" disabled={busy || !query} onClick={() => setQuery('')}>Effacer</button>
+      </div>
+      {data.status === 'succeeded' && <small className="text-secondary mt-2">{visible.length} résultat(s) sur {data.items.length}</small>}
+    </div>
+    <DataState status={data.status} error={data.error} onRetry={() => data.reload().catch(() => {})}
+      empty={!visible.length} emptyMessage={query ? 'Essayez une autre recherche.' : 'Utilisez Ajouter pour créer votre premier élément.'}>
+      <DataTable columns={columns} items={visible} actions={item => <>
+        <button className="btn btn-outline-secondary btn-sm" disabled={disabled} onClick={() => open(item)}>Modifier</button>
+        {onDelete && <button className="btn btn-outline-danger btn-sm" disabled={busy} onClick={() => remove(item)}>Supprimer</button>}
+      </>} />
+    </DataState>
+  </section>
 }

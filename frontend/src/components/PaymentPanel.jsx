@@ -2,7 +2,7 @@ import { paymentState } from '../store/paymentState'
 
 export default function PaymentPanel({ repair }) {
   const state = paymentState(repair)
-  return <div className="card p-3 mb-3">
+  return <div className="card p-3 p-md-4 mb-3">
     <h2 className="h5">Paiement et restitution</h2>
     <p><strong>Situation :</strong> {state.label}</p>
     {state.due !== null && <p><strong>Reste à payer :</strong> {state.due} MAD</p>}

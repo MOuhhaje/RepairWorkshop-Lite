@@ -24,7 +24,7 @@ export default function Devices() {
     { name: 'serial_number', label: 'N° de série (facultatif)', maxLength: 150, required: false },
   ]
 
-  return <CrudPage title="Appareils" data={data} fields={fields} columns={columns}
+  return <CrudPage title="Appareils" description="Retrouvez les appareils et leurs propriétaires." data={data} fields={fields} columns={columns}
     createDisabled={clients.status !== 'succeeded' || !clients.items.length}
     onSave={(id, values) => dispatch(id ? updateDevice({ id, values }) : createDevice(values)).unwrap()}
     onDelete={id => dispatch(deleteDevice(id)).unwrap()}>

@@ -1,71 +1,92 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import DataState from '../components/DataState'
+import DataTable from '../components/DataTable'
+import Feedback from '../components/Feedback'
+import PageHeader from '../components/PageHeader'
+import RepairStatus from '../components/RepairStatus'
 import RepairActions from '../components/RepairActions'
 import PaymentPanel from '../components/PaymentPanel'
+import useAsyncAction from '../hooks/useAsyncAction'
 import { selectAuth } from '../store/authSlice'
 import { fetchRepair, changeRepair, selectRepairs } from '../store/repairsSlice'
-import { repairStatuses } from '../store/repairSelectors'
+
+const quoteColumns = [
+  { label: 'Pièce', render: item => <>{item.part?.name}<div className="small text-secondary">{item.part?.reference}</div></> },
+  { label: 'Quantité', value: item => item.quantity },
+  { label: 'Prix unitaire', value: item => item.unit_price + ' MAD' },
+]
+
+function QuotePanel({ quote }) {
+  return <div className="card p-3 p-md-4 mb-3">
+    <h2 className="h5 mb-3">Devis</h2>
+    {quote ? <>
+      <p><strong>Statut :</strong> {quote.status}</p>
+      {quote.items.length > 0 && <DataTable columns={quoteColumns} items={quote.items} />}
+      <div className="d-flex justify-content-between mt-3"><span>Main-d’œuvre</span><strong>{quote.labor_cost} MAD</strong></div>
+      <hr />
+      <div className="d-flex justify-content-between"><span>Total du devis</span><strong className="text-success">{quote.total} MAD</strong></div>
+    </> : <p className="text-secondary mb-0">Aucun devis soumis.</p>}
+  </div>
+}
 
 function Details({ repair, role }) {
   const dispatch = useDispatch()
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
-  const [message, setMessage] = useState('')
-  async function perform(action, values) {
-    setBusy(true)
-    setError('')
-    setMessage('')
-    try {
-      await dispatch(changeRepair({ id: repair.id, action, values })).unwrap()
-      setMessage('Action enregistrée.')
-    } catch (err) { setError(typeof err === 'string' ? err : 'Action impossible.') }
-    finally { setBusy(false) }
-  }
-  const quote = repair.quote
+  const { busy, error, message, run } = useAsyncAction()
+  const perform = (action, values) => run(
+    () => dispatch(changeRepair({ id: repair.id, action, values })).unwrap(),
+    'Action enregistrée.'
+  )
+  const fields = [
+    ['Client', repair.device?.client?.name],
+    ['Technicien', repair.technician?.name || 'Non affecté'],
+    ['Panne signalée', repair.description],
+    ['Diagnostic', repair.diagnosis || 'En attente'],
+    ['Résultat du test', repair.test_result ? (repair.test_result === 'reussi' ? 'Réussi' : 'Échec') : 'En attente'],
+  ]
+
   return <>
-    <h1 className="h3">Dossier n° {repair.id}</h1>
-    <div className="card p-3 mb-3">
-      <h2 className="h5">{repair.device?.brand} {repair.device?.model}</h2>
-      <p><strong>Statut :</strong> {repairStatuses[repair.status] || repair.status}</p>
-      <p><strong>Client :</strong> {repair.device?.client?.name}</p>
-      <p><strong>Technicien :</strong> {repair.technician?.name || 'Non affecté'}</p>
-      <p><strong>Panne :</strong> {repair.description}</p>
-      <p className="mb-0"><strong>Diagnostic :</strong> {repair.diagnosis || 'En attente'}</p>
-      {repair.test_result && <p className="mt-2 mb-0"><strong>Résultat du test :</strong> {repair.test_result === 'reussi' ? 'Réussi' : 'Échec'}</p>}
-    </div>
-    <div className="card p-3 mb-3">
-      <h2 className="h5">Devis</h2>
-      {quote ? <>
-        <p><strong>Statut :</strong> {quote.status}</p>
-        <p>Main-d’œuvre : {quote.labor_cost} MAD</p>
-        <div className="table-responsive"><table className="table"><thead><tr><th>Pièce</th><th>Quantité</th><th>Prix unitaire (MAD)</th></tr></thead>
-          <tbody>{quote.items.map(item => <tr key={item.id}><td>{item.part?.name} ({item.part?.reference})</td><td>{item.quantity}</td><td>{item.unit_price}</td></tr>)}</tbody>
-        </table></div>
-        <p className="mb-0"><strong>Total : {quote.total} MAD</strong></p>
-      </> : <p className="text-secondary mb-0">Aucun devis soumis.</p>}
-    </div>
-    {role !== 'technicien' && <PaymentPanel repair={repair} />}
-    <div className="card p-3">
-      <h2 className="h5">Actions</h2>
-      {error && <div className="alert alert-danger" role="alert">{error}</div>}
-      {message && <div className="alert alert-success" role="status">{message}</div>}
-      <RepairActions key={repair.status} repair={repair} role={role} busy={busy} perform={perform} />
+    <PageHeader title={'Dossier n° ' + repair.id} description={[repair.device?.brand, repair.device?.model].filter(Boolean).join(' ')}>
+      <RepairStatus status={repair.status} />
+    </PageHeader>
+    <Feedback error={error} message={message} />
+    <div className="row g-3">
+      <div className="col-xl-8">
+        <div className="card p-3 p-md-4 mb-3">
+          <h2 className="h5 mb-3">Informations du dossier</h2>
+          <dl className="row repair-summary mb-0">
+            {fields.map(([label, value]) => <div className="col-12 col-md-6 mb-3" key={label}>
+              <dt className="small text-secondary">{label}</dt>
+              <dd className="mb-0">{value || '—'}</dd>
+            </div>)}
+          </dl>
+        </div>
+        <QuotePanel quote={repair.quote} />
+      </div>
+      <div className="col-xl-4">
+        {role !== 'technicien' && <PaymentPanel repair={repair} />}
+        <div className="card p-3 p-md-4">
+          <h2 className="h5 mb-3">Actions disponibles</h2>
+          <RepairActions key={repair.status} repair={repair} role={role} busy={busy} perform={perform} />
+        </div>
+      </div>
     </div>
   </>
 }
 
 export default function RepairDetail() {
   const { id } = useParams()
+  const { search } = useLocation()
   const dispatch = useDispatch()
   const { user } = useSelector(selectAuth)
   const { selected, detailStatus, detailError } = useSelector(selectRepairs)
   useEffect(() => { dispatch(fetchRepair(id)) }, [dispatch, id])
   const current = String(selected?.id) === id ? selected : null
   const status = detailStatus === 'succeeded' && !current ? 'loading' : detailStatus
+  const back = (user.role === 'client' ? '/my-repairs' : '/repairs') + search
   return <section>
-    <Link to={user.role === 'client' ? '/my-repairs' : '/repairs'} className="btn btn-outline-secondary mb-3">Retour aux dossiers</Link>
+    <Link to={back} className="btn btn-sm btn-outline-secondary mb-3">← Retour aux dossiers</Link>
     <DataState status={status} error={detailError} empty={!current} onRetry={() => dispatch(fetchRepair(id))}>
       {current && <Details key={id} repair={current} role={user.role} />}
     </DataState>
