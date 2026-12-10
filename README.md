@@ -172,3 +172,7 @@ Les difficultés principales ont concerné l'installation, la compatibilité des
 ---
 
 Livraison : lien du dépôt, document de conception de six pages produit séparément en PDF et Word, README et bilan. Les trois captures réelles et l'URL de déploiement restent à compléter. La version paginée du document de conception est synchronisée avec la contribution individuelle.
+
+## Préparation de la livraison
+
+[Guide de soutenance de 15 minutes](docs/soutenance.md) · [Préparation du déploiement et blocage de sécurité](docs/deploiement.md). Ces documents sont des guides de vérification, pas des preuves que les actions ont déjà été exécutées.

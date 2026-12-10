@@ -69,3 +69,9 @@ Légende : « confirmé » = résultat communiqué par le développeur ; « impl
 - [x] [État Redux, local et calculé, actions et sélecteurs](redux.md).
 - [x] [API et sécurité](api-et-securite.md).
 - [x] Éléments obligatoires synthétisés dans le document de conception de 6 pages ; preuves de livraison encore à compléter.
+
+## Préparation de la soutenance et du déploiement
+
+- [x] [Guide de soutenance](soutenance.md) : neuf actions imposées, onze questions, fichiers à maîtriser.
+- [x] [Préparation du déploiement](deploiement.md) : blocage Router v6 vérifié, conditions de production documentées.
+- [ ] Répéter la démonstration et réunir les preuves ; F5 en ligne non validé.
