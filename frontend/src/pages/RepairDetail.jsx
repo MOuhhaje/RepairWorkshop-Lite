@@ -1,3 +1,4 @@
+import { usePreferences } from '../preferences'
 import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link, useLocation, useParams } from 'react-router-dom'
@@ -19,19 +20,21 @@ const quoteColumns = [
 ]
 
 function QuotePanel({ quote }) {
+  const { t } = usePreferences()
   return <div className="card p-3 p-md-4 mb-3">
-    <h2 className="h5 mb-3">Devis</h2>
+    <h2 className="h5 mb-3">{t("Devis")}</h2>
     {quote ? <>
-      <p><strong>Statut :</strong> {quote.status}</p>
+      <p><strong>{t('Statut')} :</strong> {t(quote.status)}</p>
       {quote.items.length > 0 && <DataTable columns={quoteColumns} items={quote.items} />}
-      <div className="d-flex justify-content-between mt-3"><span>Main-d’œuvre</span><strong>{quote.labor_cost} MAD</strong></div>
+      <div className="d-flex justify-content-between mt-3"><span>{t("Main-d’œuvre")}</span><strong>{quote.labor_cost} MAD</strong></div>
       <hr />
-      <div className="d-flex justify-content-between"><span>Total du devis</span><strong className="text-success">{quote.total} MAD</strong></div>
-    </> : <p className="text-secondary mb-0">Aucun devis soumis.</p>}
+      <div className="d-flex justify-content-between"><span>{t("Total du devis")}</span><strong className="text-success">{quote.total} MAD</strong></div>
+    </> : <p className="text-secondary mb-0">{t("Aucun devis soumis.")}</p>}
   </div>
 }
 
 function Details({ repair, role }) {
+  const { t } = usePreferences()
   const dispatch = useDispatch()
   const { busy, error, message, run } = useAsyncAction()
   const perform = (action, values) => run(
@@ -40,24 +43,24 @@ function Details({ repair, role }) {
   )
   const fields = [
     ['Client', repair.device?.client?.name],
-    ['Technicien', repair.technician?.name || 'Non affecté'],
+    ['Technicien', repair.technician?.name || t("Non affecté")],
     ['Panne signalée', repair.description],
-    ['Diagnostic', repair.diagnosis || 'En attente'],
-    ['Résultat du test', repair.test_result ? (repair.test_result === 'reussi' ? 'Réussi' : 'Échec') : 'En attente'],
+    ['Diagnostic', repair.diagnosis || t("En attente")],
+    ['Résultat du test', repair.test_result ? (repair.test_result === 'reussi' ? t("Réussi") : t("Échec")) : t("En attente")],
   ]
 
   return <>
-    <PageHeader title={'Dossier n° ' + repair.id} description={[repair.device?.brand, repair.device?.model].filter(Boolean).join(' ')}>
+    <PageHeader title={t('Dossier n°') + ' ' + repair.id} description={[repair.device?.brand, repair.device?.model].filter(Boolean).join(' ')}>
       <RepairStatus status={repair.status} />
     </PageHeader>
     <Feedback error={error} message={message} />
     <div className="row g-3">
       <div className="col-xl-8">
         <div className="card p-3 p-md-4 mb-3">
-          <h2 className="h5 mb-3">Informations du dossier</h2>
+          <h2 className="h5 mb-3">{t("Informations du dossier")}</h2>
           <dl className="row repair-summary mb-0">
             {fields.map(([label, value]) => <div className="col-12 col-md-6 mb-3" key={label}>
-              <dt className="small text-secondary">{label}</dt>
+              <dt className="small text-secondary">{t(label)}</dt>
               <dd className="mb-0">{value || '—'}</dd>
             </div>)}
           </dl>
@@ -67,7 +70,7 @@ function Details({ repair, role }) {
       <div className="col-xl-4">
         {role !== 'technicien' && <PaymentPanel repair={repair} />}
         <div className="card p-3 p-md-4">
-          <h2 className="h5 mb-3">Actions disponibles</h2>
+          <h2 className="h5 mb-3">{t("Actions disponibles")}</h2>
           <RepairActions key={repair.status} repair={repair} role={role} busy={busy} perform={perform} />
         </div>
       </div>
@@ -76,6 +79,7 @@ function Details({ repair, role }) {
 }
 
 export default function RepairDetail() {
+  const { t } = usePreferences()
   const { id } = useParams()
   const { search } = useLocation()
   const dispatch = useDispatch()
@@ -86,7 +90,7 @@ export default function RepairDetail() {
   const status = detailStatus === 'succeeded' && !current ? 'loading' : detailStatus
   const back = (user.role === 'client' ? '/my-repairs' : '/repairs') + search
   return <section>
-    <Link to={back} className="btn btn-sm btn-outline-secondary mb-3">← Retour aux dossiers</Link>
+    <Link to={back} className="btn btn-sm btn-outline-secondary mb-3">{t("← Retour aux dossiers")}</Link>
     <DataState status={status} error={detailError} empty={!current} onRetry={() => dispatch(fetchRepair(id))}>
       {current && <Details key={id} repair={current} role={user.role} />}
     </DataState>

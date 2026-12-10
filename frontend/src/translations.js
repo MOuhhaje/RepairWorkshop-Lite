@@ -842,5 +842,5 @@ export const languages = ['fr', 'en', 'ar']
 export function translate(language, text) {
   if (typeof text !== 'string' || language === 'fr') return text
   if (text.startsWith('Stock insuffisant : ')) return translate(language, 'Stock insuffisant') + text.slice('Stock insuffisant'.length)
-  return messages[text]?.[language] ?? text
+  return Object.hasOwn(messages, text) ? messages[text]?.[language] ?? text : text
 }
