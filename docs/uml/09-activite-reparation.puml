@@ -53,12 +53,9 @@ else (oui)
   :Déduire pièces en transaction;
   :EN_REPARATION;
   repeat
-    :Technicien — Effectuer travaux;
+    :Technicien — Effectuer travaux\n(EN_REPARATION, sans nouveau décrément en reprise);
     :EN_TEST;
     :Enregistrer résultat;
-    if (Reprise demandée ?) then (oui)
-      :EN_REPARATION\nSans nouvelle déduction;
-    endif
   repeat while (Reprise demandée ?) is (oui) not (non)
   if (Test réussi ?) then (oui)
     :REPARE;

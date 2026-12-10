@@ -60,4 +60,5 @@ Légende : « confirmé » = résultat communiqué par le développeur ; « impl
 
 - [x] [Cahier des charges fonctionnel](cahier-des-charges-fonctionnel.md) et [règles de gestion](regles-de-gestion.md).
 - [x] [Source de conception synchronisée](conception.md) avec code e183ac4.
-- [ ] UML détaillés et mise en pages de la conception finale.
+- [x] UML détaillés : [13 sources PlantUML](uml/README.md).
+- [ ] Exporter les diagrammes et mettre en pages la conception finale.

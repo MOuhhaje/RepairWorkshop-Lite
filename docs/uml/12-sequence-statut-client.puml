@@ -1,0 +1,67 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam ArrowColor #46645B
+skinparam BackgroundColor #FFFFFF
+skinparam DefaultFontColor #0F172A
+skinparam RoundCorner 12
+skinparam sequence {
+  ParticipantBackgroundColor #EAF4EF
+  ParticipantBorderColor #1F6F5C
+  LifeLineBorderColor #879E95
+  GroupBorderColor #879E95
+}
+skinparam class {
+  BackgroundColor #F6F9F8
+  BorderColor #1F6F5C
+}
+skinparam usecase {
+  BackgroundColor #EAF4EF
+  BorderColor #1F6F5C
+}
+skinparam activity {
+  BackgroundColor #EAF4EF
+  BorderColor #1F6F5C
+  DiamondBackgroundColor #FFF5DD
+}
+title BF02 — Activation et désactivation d'un compte
+actor Gérant as G
+actor Client as C
+boundary "Clients / CrudPage" as UI
+participant "Redux clients" as R
+control "ClientController" as API
+database MySQL as DB
+control "ActiveAccount" as M
+G -> UI : Confirmer changement de statut
+UI -> R : setClientStatus(id, active)
+R -> API : PATCH /api/clients/{id}/status
+API -> API : Vérifier rôle gérant, cible client, booléen
+alt Cible / droits / données invalides
+  API --> R : 404 / 403 / 422
+  R --> UI : Afficher erreur
+else Modification autorisée
+  API -> DB : BEGIN ; UPDATE users.active
+  opt Désactivation et session en base
+    API -> DB : Supprimer sessions du client
+  end
+  API -> DB : COMMIT
+  API --> R : 200 Client actualisé
+  R -> R : fulfilled : remplacer client
+  R --> UI : Afficher Actif / Inactif
+end
+opt Client désactivé tente une API protégée
+  C -> M : Requête authentifiée
+  alt Session supprimée / absente
+    M --> C : 401 (auth:sanctum avant ActiveAccount)
+  else Session encore présente
+    M -> DB : Lire utilisateur inactif
+    M -> M : Déconnexion et invalidation
+    M --> C : 401 Compte désactivé
+  end
+end
+note over API,DB
+  Les dossiers et relations restent intacts.
+  Réactivation : nouvelle connexion possible.
+end note
+@enduml

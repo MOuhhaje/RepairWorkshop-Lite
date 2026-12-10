@@ -1,0 +1,66 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam ArrowColor #46645B
+skinparam BackgroundColor #FFFFFF
+skinparam DefaultFontColor #0F172A
+skinparam RoundCorner 12
+skinparam sequence {
+  ParticipantBackgroundColor #EAF4EF
+  ParticipantBorderColor #1F6F5C
+  LifeLineBorderColor #879E95
+  GroupBorderColor #879E95
+}
+skinparam class {
+  BackgroundColor #F6F9F8
+  BorderColor #1F6F5C
+}
+skinparam usecase {
+  BackgroundColor #EAF4EF
+  BorderColor #1F6F5C
+}
+skinparam activity {
+  BackgroundColor #EAF4EF
+  BorderColor #1F6F5C
+  DiamondBackgroundColor #FFF5DD
+}
+title BF14–BF15 — Recherche, filtres URL et indicateurs Redux
+actor "Utilisateur autorisé" as U
+boundary "RepairList / Dashboard" as UI
+participant "Redux repairs" as R
+control RepairController as API
+database MySQL as DB
+participant "Sélecteurs externes" as S
+U -> UI : Ouvrir liste ou dashboard (gérant)
+UI -> R : useLoadData / fetchRepairs()
+R -> R : pending
+R -> API : GET /api/repairs
+API -> DB : Lire dossiers selon rôle et propriété
+alt Erreur API / réseau
+  API --> R : Erreur (ou absence de réponse)
+  R -> R : rejected
+  R --> UI : DataState : erreur et Réessayer
+else Réponse valide
+  API --> R : 200 Liste autorisée
+  R -> R : fulfilled : items
+  R --> UI : Données disponibles
+  alt Liste des réparations
+    U -> UI : Modifier recherche, statut ou type
+    UI -> UI : useQueryFilters : q, status, type dans URL
+    UI -> S : selectFilteredRepairs(state, q, status, type)
+    S --> UI : Liste dérivée (vide ou remplie)
+    UI --> U : Afficher résultat et compteur
+  else Dashboard (gérant)
+    UI -> S : selectDashboardStats(state)
+    S --> UI : total, actifs, réussis, encaissements
+    UI -> S : selectRecentRepairs(state)
+    S --> UI : 5 dossiers récents
+    UI --> U : Afficher indicateurs et liste
+  end
+end
+note over R,S
+  Aucun résultat filtré ni KPI stocké.
+  Les KPI utilisent tous les dossiers, pas les filtres.
+end note
+@enduml

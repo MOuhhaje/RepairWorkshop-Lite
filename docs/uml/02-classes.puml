@@ -61,7 +61,7 @@ class "Devis (Quote)" as Quote {
   +status : string
   +submitted_at : datetime
   +decided_at : datetime [0..1]
-  +/total : decimal
+  + /total : string (montant décimal)
   --
   +getTotalAttribute() : string
   {static} +cents(amount : string) : int

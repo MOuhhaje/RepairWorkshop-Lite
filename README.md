@@ -124,3 +124,7 @@ Depuis le détail d’un dossier, le gérant et le client propriétaire peuvent 
 - [Checklist OFPPT](docs/checklist.md)
 
 Référence du code documenté : e183ac4. Recette locale déclarée 9/10 ; déploiement et preuves de soutenance restent à finaliser. Les sections d'historique décrivent l'état au moment des commits, et non le dernier résultat.
+
+### Conception UML finale
+
+[13 sources PlantUML et index de traçabilité](docs/uml/README.md) : cas d'utilisation, classes, huit séquences, activité, états et schéma relationnel. Sources synchronisées avec le code, exports SVG/PNG à générer et contrôler avant la mise en page finale.

@@ -20,6 +20,8 @@ Parcours : RECU → DIAGNOSTIC → ATTENTE_DEVIS → ATTENTE_ACCORD → ACCEPTE 
 
 ### Cas d'utilisation (vue simplifiée)
 
+Source UML finale : [01-cas-utilisation.puml](uml/01-cas-utilisation.puml).
+
 ```mermaid
 flowchart LR
   G[Gérant] --> A([Gérer clients, appareils et pièces])
@@ -148,6 +150,8 @@ Croquis textuels (voir également les schémas ci-dessous) :
 Charte : vert #1F6F5C, bleu nuit #0F172A, fond #F6F9F8, blanc. Bootstrap CSS, transition courte sur les boutons, logo importé depuis src/assets. Thème sombre via data-bs-theme, RTL via dir, traductions centralisées. Impression CSS A4.
 
 ### Diagramme de classes (entités uniquement)
+
+Source UML finale : [02-classes.puml](uml/02-classes.puml) ; [schéma relationnel](uml/10-schema-relationnel.puml).
 
 ```mermaid
 classDiagram
@@ -286,3 +290,7 @@ Binôme normalement obligatoire selon le cahier des charges. Répartition propos
 Le développeur confirme 46 tests Laravel et 51 tests Vitest passants (97 au total), build et les contrôles manuels des comptes, thèmes, langues et quatre documents. Le rédacteur n'a pas réexécuté ces tests. Le contrôle exhaustif serveur coupé, la preuve du voyage dans le temps Redux, les captures réelles et F5 sur une route en ligne restent à documenter.
 
 React Router v6 reste conforme au référentiel, mais les deux vulnérabilités signalées par npm audit ne sont pas corrigées. Déploiement public non validé ; demander l'autorisation d'une version majeure sécurisée ou une solution compatible. Le seuil de 20 commits est dépassé ; répartition temporelle et contributions individuelles à prouver. La version paginée de 3 à 6 pages, les UML détaillés et le bilan seront finalisés sans inventer de données.
+
+## 8. Annexes UML finales
+
+Voir [index de conception UML](uml/README.md) : 13 sources PlantUML autonomes, dont huit séquences, activité, états et schéma relationnel. Ces sources remplacent les anciennes vues préliminaires en cas de différence ; les vues Mermaid intégrées restent des résumés. Export graphique et mise en page de 3 à 6 pages à réaliser.
