@@ -58,7 +58,7 @@ export default function CrudPage({ title, data, columns, fields, onSave, onDelet
     <section>
       <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <h1 className="h3 mb-0">{title}</h1>
-        <button className="btn btn-success" disabled={busy || createDisabled} onClick={() => open()}>+ Ajouter</button>
+        <button className="btn btn-success" disabled={busy || createDisabled || data.status !== 'succeeded'} onClick={() => open()}>+ Ajouter</button>
       </div>
       {children}
       {error && <div className="alert alert-danger" role="alert">{error}</div>}
