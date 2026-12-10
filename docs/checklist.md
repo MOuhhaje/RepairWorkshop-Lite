@@ -1,4 +1,4 @@
-# Checklist de conformité OFPPT — état après audit final
+# Checklist de conformité OFPPT — état après validation locale déclarée
 
 Légende : « confirmé » = résultat communiqué par le développeur ; « implémenté » = code présent, validation complète à faire. Ne pas confondre présence du code et preuve de fonctionnement.
 
@@ -6,26 +6,26 @@ Légende : « confirmé » = résultat communiqué par le développeur ; « impl
 
 | Exigence | État / preuve |
 |---|---|
-| Au moins quatre entités reliées | 7 entités métier implémentées ; dernière migration à confirmer |
+| Au moins quatre entités reliées | 7 entités métier implémentées ; migration active confirmée |
 | Deux CRUD complets | Appareils et pièces ; tests backend phase 4 confirmés |
-| Trois refus métier explicites | Devis non accepté, stock insuffisant, paiement incorrect, restitution impayée ; tests finaux à confirmer |
-| Quatre indicateurs calculés | Dashboard et sélecteur implémentés ; contrôle manuel et tests à faire |
+| Trois refus métier explicites | Devis non accepté, stock insuffisant, paiement incorrect, restitution impayée ; 97 tests passants déclarés |
+| Quatre indicateurs calculés | Dashboard et sélecteur implémentés ; fonctionnement déclaré, preuve manuelle à conserver |
 | Recherche + deux filtres combinables dans URL | q, status, type via useQueryFilters et createSelector ; phase 5 vérifiée manuellement, nouvel onglet à contrôler |
 | Authentification et au moins deux rôles | Trois rôles, tests et connexion confirmés phase 3 |
-| API Laravel | Fonctionnement confirmé phases 2–5 ; revalider phase 6 |
+| API Laravel | Fonctionnement déclaré validé jusqu'à la recette finale |
 | Redux Toolkit | configureStore, Provider, slices, thunks à trois états, useSelector/useDispatch présents |
 | Sélecteurs externes et mémorisés | Filtres, types, KPI et dossiers récents dérivés sans stockage de liste filtrée |
 | React Router v6, six routes, useParams, protection, Outlet, 404 | Implémenté ; conserver v6 conformément au cahier, vulnérabilités non résolues |
 | Bootstrap, animation, asset src/assets | Présents dans le code ; vérifier visuellement |
 | Deux hooks utilisés chacun au moins deux fois | useLoadData sur plusieurs écrans et useQueryFilters sur deux listes |
-| Six tests passants minimum | 29 confirmés (17 backend + 12 frontend) jusqu'à phase 4 ; 97 écrits au total, résultats ultérieurs à confirmer |
+| Six tests passants minimum | 97 déclarés passants (46 backend + 51 frontend) par le développeur |
 | Quatre états sur chaque écran de données | Implémentés ; test exhaustif serveur coupé et réessai à faire |
 
 ## Livraison
 
 - [ ] Déploiement public et F5 sur route interne : bloqué par les avis de sécurité React Router v6 ; obtenir une solution sécurisée compatible ou une dérogation du formateur.
 - [ ] Au moins 20 commits répartis sur la période : 31 commits observés sur main avant le commit d'audit final, tous datés du 10/12/2026 ; le nombre est atteint mais la répartition dans le temps n'est pas démontrée. Ne pas fabriquer l'historique.
-- [ ] Document de conception final de 3 à 6 pages (brouillon Markdown disponible).
+- [ ] Document de conception final de 3 à 6 pages (source Markdown synchronisée, mise en pages finale à faire).
 - [ ] README : ajouter 3 captures réelles, préciser la répartition et compléter les limitations.
 - [ ] Bilan chiffré réel : composants, slices, thunks, sélecteurs, tests, plus long composant, commits par personne, temps et retour d'expérience en 15 lignes.
 - [ ] Binôme et répartition confirmés ; respecter la modalité prévue par le cahier et demander au formateur toute dérogation nécessaire.
@@ -46,12 +46,18 @@ Légende : « confirmé » = résultat communiqué par le développeur ; « impl
 
 ## Extension avant livraison
 
-- [ ] Activer/désactiver un client, vérifier connexion et session existante, puis réactiver.
-- [ ] Vérifier le thème sombre et la persistance après actualisation.
-- [ ] Vérifier FR/EN/AR, la direction RTL, les formulaires, tableaux et messages de validation.
+- [x] Activer/désactiver un client, vérifier connexion et session existante, puis réactiver.
+- [x] Vérifier le thème sombre et la persistance après actualisation.
+- [x] Vérifier FR/EN/AR, la direction RTL, les formulaires, tableaux et messages de validation.
 
 ## Documents imprimables
 
-- [ ] Vérifier l’aperçu et l’impression A4 des quatre documents, en FR/EN/AR et thème sombre.
+- [x] Impression des quatre documents déclarée validée ; contrôle spécifique FR/EN/AR et thème sombre à documenter.
 - [ ] Vérifier les devis longs (plusieurs pages), les prix historiques et l’absence de reçu avant paiement.
 - [ ] Vérifier les droits gérant/client et la restitution gratuite sans reçu de paiement.
+
+## Documentation fonctionnelle
+
+- [x] [Cahier des charges fonctionnel](cahier-des-charges-fonctionnel.md) et [règles de gestion](regles-de-gestion.md).
+- [x] [Source de conception synchronisée](conception.md) avec code e183ac4.
+- [ ] UML détaillés et mise en pages de la conception finale.
