@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Device;
+use App\Models\Repair;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
 class DeviceController extends Controller
@@ -28,9 +30,15 @@ class DeviceController extends Controller
 
     public function update(Request $request, Device $device)
     {
-        $device->update($this->validated($request));
-
-        return $device->load('client:id,name,email');
+        $data = $this->validated($request);
+        return DB::transaction(function () use ($device, $data) {
+            $locked = Device::lockForUpdate()->findOrFail($device->id);
+            abort_if((int) $locked->client_id !== (int) $data['client_id']
+                && Repair::where('device_id', $locked->id)->exists(), 409,
+                'Le propriétaire ne peut pas être changé après la création d’un dossier.');
+            $locked->update($data);
+            return $locked->load('client:id,name,email');
+        });
     }
 
     public function destroy(Device $device)
