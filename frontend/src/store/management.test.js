@@ -56,4 +56,19 @@ describe('management slices', () => {
       expect(reducer(cleared, fetch.fulfilled([{ id: 2 }], '2')).items).toEqual([])
     }
   })
+  it('ignores a mutation response received after logout', () => {
+    let state = devices(undefined, createDevice.pending('1'))
+    state = devices(state, logout.fulfilled(undefined, '2'))
+    state = devices(state, createDevice.fulfilled({ id: 1 }, '1'))
+    expect(state.items).toEqual([])
+    expect(state.mutationId).toBeNull()
+  })
+
+  it('ignores outdated list responses', () => {
+    let state = parts(undefined, fetchParts.pending('1'))
+    state = parts(state, fetchParts.pending('2'))
+    state = parts(state, fetchParts.fulfilled([{ id: 2 }], '2'))
+    state = parts(state, fetchParts.fulfilled([{ id: 1 }], '1'))
+    expect(state.items).toEqual([{ id: 2 }])
+  })
 })
