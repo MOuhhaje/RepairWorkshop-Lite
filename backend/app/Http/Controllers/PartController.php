@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Part;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
 class PartController extends Controller
@@ -28,9 +29,26 @@ class PartController extends Controller
 
     public function update(Request $request, Part $part)
     {
-        $part->update($this->validated($request, $part));
+        $data = $this->validated($request, $part);
+        $expected = $request->validate([
+            'expected_quantity' => ['sometimes', 'required', 'integer', 'min:0', 'max:2147483647'],
+        ]);
 
-        return $part->fresh();
+        return DB::transaction(function () use ($part, $data, $expected) {
+            $locked = Part::lockForUpdate()->findOrFail($part->id);
+            if (array_key_exists('expected_quantity', $expected)) {
+                $original = (int) $expected['expected_quantity'];
+                if ((int) $data['quantity'] === $original) {
+                    // Une modification du nom ou du prix ne doit pas réécrire le stock.
+                    unset($data['quantity']);
+                } else {
+                    abort_unless($locked->quantity === $original, 409,
+                        'Le stock a changé. Actualisez la liste avant de modifier la quantité.');
+                }
+            }
+            $locked->update($data);
+            return $locked->fresh();
+        });
     }
 
     public function destroy(Part $part)

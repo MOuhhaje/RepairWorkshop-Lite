@@ -118,6 +118,31 @@ class ManagementTest extends TestCase
         $this->assertDatabaseHas('parts', ['id' => $part->id, 'reference' => 'ECR-001']);
     }
 
+    public function test_stale_part_edit_preserves_recent_stock_deduction(): void
+    {
+        $this->actingAs($this->account('gerant'));
+        $data = $this->partData();
+        $part = Part::create($data);
+        $part->decrement('quantity', 2);
+
+        $this->putJson("/api/parts/{$part->id}", [...$data, 'name' => 'Écran neuf', 'expected_quantity' => 4])
+            ->assertOk()->assertJsonPath('quantity', 2)->assertJsonPath('name', 'Écran neuf');
+        $this->assertDatabaseHas('parts', ['id' => $part->id, 'quantity' => 2]);
+    }
+
+    public function test_stale_stock_change_is_rejected_and_fresh_change_is_allowed(): void
+    {
+        $this->actingAs($this->account('gerant'));
+        $data = $this->partData();
+        $part = Part::create($data);
+        $part->decrement('quantity', 2);
+
+        $this->putJson("/api/parts/{$part->id}", [...$data, 'quantity' => 7, 'expected_quantity' => 4])->assertConflict();
+        $this->assertDatabaseHas('parts', ['id' => $part->id, 'quantity' => 2]);
+        $this->putJson("/api/parts/{$part->id}", [...$data, 'quantity' => 7, 'expected_quantity' => 2])
+            ->assertOk()->assertJsonPath('quantity', 7);
+    }
+
     public function test_negative_stock_invalid_price_and_duplicate_reference_are_rejected(): void
     {
         $this->actingAs($this->account('gerant'));

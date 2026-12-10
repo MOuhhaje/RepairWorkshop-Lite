@@ -60,7 +60,7 @@ class RepairController extends Controller
         $data = $request->validate([
             'technician_id' => ['required', 'integer', Rule::exists('users', 'id')->where('role', 'technicien')],
         ]);
-        return $this->change($repair, function (Repair $locked) use ($data) {
+        return $this->change($request, $repair, function (Repair $locked) use ($data) {
             $this->requireStatus($locked, ['RECU', 'DIAGNOSTIC']);
             $locked->update([...$data, 'status' => 'DIAGNOSTIC']);
         });
@@ -69,8 +69,7 @@ class RepairController extends Controller
     public function diagnose(Request $request, Repair $repair)
     {
         $data = $request->validate(['diagnosis' => ['required', 'string', 'max:5000']]);
-        return $this->change($repair, function (Repair $locked) use ($request, $data) {
-            $this->assignedTechnician($request->user(), $locked);
+        return $this->change($request, $repair, function (Repair $locked) use ($data) {
             $this->requireStatus($locked, ['DIAGNOSTIC']);
             $locked->update([...$data, 'status' => 'ATTENTE_DEVIS']);
         });
@@ -84,7 +83,7 @@ class RepairController extends Controller
             'items.*.part_id' => ['required', 'integer', 'distinct', 'exists:parts,id'],
             'items.*.quantity' => ['required', 'integer', 'min:1', 'max:1000000'],
         ]);
-        return $this->change($repair, function (Repair $locked) use ($data) {
+        return $this->change($request, $repair, function (Repair $locked) use ($data) {
             $this->requireStatus($locked, ['ATTENTE_DEVIS']);
             abort_if($locked->quote()->exists(), 409, 'Devis déjà soumis.');
             $parts = Part::whereIn('id', array_column($data['items'], 'part_id'))->orderBy('id')->lockForUpdate()->get()->keyBy('id');
@@ -106,8 +105,7 @@ class RepairController extends Controller
     public function decideQuote(Request $request, Repair $repair)
     {
         $data = $request->validate(['decision' => ['required', Rule::in(['accepter', 'refuser'])]]);
-        return $this->change($repair, function (Repair $locked) use ($request, $data) {
-            $this->authorizeRead($request->user(), $locked);
+        return $this->change($request, $repair, function (Repair $locked) use ($data) {
             $this->requireStatus($locked, ['ATTENTE_ACCORD']);
             $quote = $locked->quote()->firstOrFail();
             abort_unless($quote->status === 'SOUMIS', 409, 'Devis déjà traité.');
@@ -119,8 +117,7 @@ class RepairController extends Controller
 
     public function start(Request $request, Repair $repair)
     {
-        return $this->change($repair, function (Repair $locked) use ($request) {
-            $this->assignedTechnician($request->user(), $locked);
+        return $this->change($request, $repair, function (Repair $locked) {
             $quote = $locked->quote()->with('items')->first();
             abort_unless($quote?->status === 'ACCEPTE', 409, 'Devis non accepté.');
             $this->requireStatus($locked, ['ACCEPTE']);
@@ -138,8 +135,7 @@ class RepairController extends Controller
 
     public function finish(Request $request, Repair $repair)
     {
-        return $this->change($repair, function (Repair $locked) use ($request) {
-            $this->assignedTechnician($request->user(), $locked);
+        return $this->change($request, $repair, function (Repair $locked) {
             $this->requireStatus($locked, ['EN_REPARATION']);
             $locked->update(['status' => 'EN_TEST']);
         });
@@ -148,8 +144,7 @@ class RepairController extends Controller
     public function testResult(Request $request, Repair $repair)
     {
         $data = $request->validate(['result' => ['required', Rule::in(['reussi', 'reprendre', 'echec'])]]);
-        return $this->change($repair, function (Repair $locked) use ($request, $data) {
-            $this->assignedTechnician($request->user(), $locked);
+        return $this->change($request, $repair, function (Repair $locked) use ($data) {
             $this->requireStatus($locked, ['EN_TEST']);
             $locked->update([
                 'test_result' => $data['result'] === 'reussi' ? 'reussi' : 'echec',
@@ -168,7 +163,7 @@ class RepairController extends Controller
             'amount' => ['required', 'numeric', 'decimal:0,2', 'min:0.01', 'max:99999999.99'],
         ]);
 
-        return $this->change($repair, function (Repair $locked) use ($request, $data) {
+        return $this->change($request, $repair, function (Repair $locked) use ($request, $data) {
             abort_if($locked->payment()->exists(), 409, 'Paiement déjà enregistré.');
             $this->requireStatus($locked, ['REPARE']);
             $quote = $locked->quote()->with('items')->first();
@@ -186,9 +181,9 @@ class RepairController extends Controller
         });
     }
 
-    public function close(Repair $repair)
+    public function close(Request $request, Repair $repair)
     {
-        return $this->change($repair, function (Repair $locked) {
+        return $this->change($request, $repair, function (Repair $locked) {
             $this->requireStatus($locked, ['REPARE', 'ECHEC', 'ANNULE']);
             $payment = $locked->payment()->first();
 
@@ -214,23 +209,19 @@ class RepairController extends Controller
             : [...self::RELATIONS, 'payment'];
     }
 
-    private function change(Repair $repair, callable $action): Repair
+    private function change(Request $request, Repair $repair, callable $action): Repair
     {
-        return DB::transaction(function () use ($repair, $action) {
+        return DB::transaction(function () use ($request, $repair, $action) {
             $locked = Repair::lockForUpdate()->findOrFail($repair->id);
+            $this->authorizeRead($request->user(), $locked);
             $action($locked);
-            return $locked->load($this->relations(request()->user()));
+            return $locked->load($this->relations($request->user()));
         });
     }
 
     private function requireStatus(Repair $repair, array $statuses): void
     {
         abort_unless(in_array($repair->status, $statuses, true), 409, 'Action impossible pour ce statut.');
-    }
-
-    private function assignedTechnician(User $user, Repair $repair): void
-    {
-        abort_unless($user->role === 'technicien' && (int) $repair->technician_id === (int) $user->id, 403, 'Accès interdit.');
     }
 
     private function authorizeRead(User $user, Repair $repair): void

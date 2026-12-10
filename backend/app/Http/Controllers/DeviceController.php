@@ -46,7 +46,7 @@ class DeviceController extends Controller
         try {
             $device->delete();
         } catch (QueryException $exception) {
-            // Les futures clés étrangères des dossiers interdiront la suppression.
+            // Les clés étrangères protègent les appareils liés à des dossiers.
             if ((string) $exception->getCode() !== '23000') {
                 throw $exception;
             }

@@ -8,9 +8,11 @@ use Illuminate\Validation\Rule;
 
 class ClientController extends Controller
 {
+    private const FIELDS = ['id', 'name', 'email', 'role'];
+
     public function index()
     {
-        return User::where('role', 'client')->orderBy('name')->get(['id', 'name', 'email', 'role']);
+        return User::where('role', 'client')->orderBy('name')->get(self::FIELDS);
     }
 
     public function store(Request $request)
@@ -23,14 +25,14 @@ class ClientController extends Controller
 
         $client = User::create([...$data, 'role' => 'client']);
 
-        return response()->json($client->only(['id', 'name', 'email', 'role']), 201);
+        return response()->json($client->only(self::FIELDS), 201);
     }
 
     public function show(User $client)
     {
         abort_unless($client->role === 'client', 404);
 
-        return $client->only(['id', 'name', 'email', 'role']);
+        return $client->only(self::FIELDS);
     }
 
     public function update(Request $request, User $client)
@@ -44,6 +46,6 @@ class ClientController extends Controller
 
         $client->update($data);
 
-        return $client->only(['id', 'name', 'email', 'role']);
+        return $client->only(self::FIELDS);
     }
 }
