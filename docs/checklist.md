@@ -24,10 +24,10 @@ Légende : « confirmé » = résultat communiqué par le développeur ; « impl
 ## Livraison
 
 - [ ] Déploiement public et F5 sur route interne : bloqué par les avis de sécurité React Router v6 ; obtenir une solution sécurisée compatible ou une dérogation du formateur.
-- [ ] Au moins 20 commits répartis sur la période : 31 commits observés sur main avant le commit d'audit final, tous datés du 10/12/2026 ; le nombre est atteint mais la répartition dans le temps n'est pas démontrée. Ne pas fabriquer l'historique.
-- [ ] Document de conception final de 3 à 6 pages (source Markdown synchronisée, mise en pages finale à faire).
-- [ ] README : ajouter 3 captures réelles, préciser la répartition et compléter les limitations.
-- [ ] Bilan chiffré réel : composants, slices, thunks, sélecteurs, tests, plus long composant, commits par personne, temps et retour d'expérience en 15 lignes.
+- [ ] Au moins 20 commits répartis sur la période : 46 commits observés sur main au commit 058994d, tous datés du 10/12/2026 ; le nombre est atteint mais la répartition dans le temps n'est pas démontrée. Ne pas fabriquer l'historique.
+- [x] Document de conception final produit séparément en PDF/Word (6 pages). Répartition individuelle à confirmer avant remise.
+- [ ] README : neuf rubriques rédigées ; ajouter les trois captures réelles et la répartition confirmée.
+- [ ] [Bilan chiffré](bilan-chiffre.md) : mesures vérifiées ; temps, répartition et retour d'expérience personnel à compléter.
 - [ ] Binôme et répartition confirmés ; respecter la modalité prévue par le cahier et demander au formateur toute dérogation nécessaire.
 
 ## Validation locale finale
@@ -61,11 +61,11 @@ Légende : « confirmé » = résultat communiqué par le développeur ; « impl
 - [x] [Cahier des charges fonctionnel](cahier-des-charges-fonctionnel.md) et [règles de gestion](regles-de-gestion.md).
 - [x] [Source de conception synchronisée](conception.md) avec code e183ac4.
 - [x] UML détaillés : [13 sources PlantUML](uml/README.md).
-- [ ] Exporter les diagrammes et mettre en pages la conception finale.
+- [ ] Exporter et vérifier graphiquement les 13 sources UML si elles sont jointes en annexe ; conception synthétique déjà mise en pages.
 
 ## Documentation technique
 
 - [x] [Architecture, routes, composants et hooks](architecture-technique.md).
 - [x] [État Redux, local et calculé, actions et sélecteurs](redux.md).
 - [x] [API et sécurité](api-et-securite.md).
-- [ ] Synthétiser les éléments obligatoires dans le document de conception de 3 à 6 pages ; compléter les preuves de livraison.
+- [x] Éléments obligatoires synthétisés dans le document de conception de 6 pages ; preuves de livraison encore à compléter.
