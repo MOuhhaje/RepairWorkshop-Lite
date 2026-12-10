@@ -13,5 +13,13 @@ export default function useQueryFilters() {
     }, { replace: true })
   }
 
-  return { filters, setFilter }
+  function clearFilters() {
+    setParams(previous => {
+      const next = new URLSearchParams(previous)
+      for (const key of Object.keys(filters)) next.delete(key)
+      return next
+    }, { replace: true })
+  }
+
+  return { filters, setFilter, clearFilters }
 }

@@ -1,5 +1,7 @@
 import { useDispatch, useSelector } from 'react-redux'
-import { Link, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
+import PageHeader from './PageHeader'
+import RepairTable from './RepairTable'
 import { useState } from 'react'
 import DataState from './DataState'
 import useLoadData from '../hooks/useLoadData'
@@ -45,18 +47,19 @@ function CreateRepair() {
   </div>
 }
 
-export default function RepairList({ title, basePath, canCreate, filters, setFilter }) {
+export default function RepairList({ title, basePath, canCreate, filters, setFilter, clearFilters }) {
   const data = useLoadData(selectRepairs, fetchRepairs)
   const visible = useSelector(state => selectFilteredRepairs(state, filters.q, filters.status, filters.type))
   const types = useSelector(selectDeviceTypes)
   const [creating, setCreating] = useState(false)
+  const { search } = useLocation()
   return <section>
-    <div className="d-flex justify-content-between align-items-center mb-3">
-      <h1 className="h3">{title}</h1>
+    <PageHeader title={title} description="Suivez vos dossiers et leur avancement.">
       {canCreate && <button className="btn btn-success" onClick={() => setCreating(!creating)}>{creating ? 'Annuler' : '+ Nouveau dossier'}</button>}
-    </div>
+    </PageHeader>
     {canCreate && creating && <CreateRepair />}
-    <div className="row g-2 mb-4">
+    <div className="card p-3 mb-3">
+    <div className="row g-3">
       <div className="col-md-6"><label className="form-label" htmlFor="q">Recherche</label><input id="q" className="form-control" value={filters.q} onChange={e => setFilter('q', e.target.value)} /></div>
       <div className="col-md-3"><label className="form-label" htmlFor="status">Statut</label>
         <select id="status" className="form-select" value={filters.status} onChange={e => setFilter('status', e.target.value)}>
@@ -72,17 +75,13 @@ export default function RepairList({ title, basePath, canCreate, filters, setFil
         </select>
       </div>
     </div>
-    <DataState status={data.status} error={data.error} empty={!visible.length} onRetry={() => data.reload().catch(() => {})}>
-      <div className="table-responsive bg-white border rounded">
-        <table className="table align-middle mb-0">
-          <thead><tr><th scope="col">N°</th><th scope="col">Appareil</th><th scope="col">Client</th><th scope="col">Technicien</th><th scope="col">Statut</th><th scope="col">Action</th></tr></thead>
-          <tbody>{visible.map(item => <tr key={item.id}>
-            <td>{item.id}</td><td>{item.device?.brand} {item.device?.model}</td><td>{item.device?.client?.name}</td>
-            <td>{item.technician?.name || 'Non affecté'}</td><td>{repairStatuses[item.status] || item.status}</td>
-            <td><Link className="btn btn-sm btn-outline-secondary" to={basePath + '/' + item.id}>Détail</Link></td>
-          </tr>)}</tbody>
-        </table>
+      <div className="d-flex justify-content-between align-items-center gap-2 mt-3">
+        <span className="small text-secondary">{data.status === 'succeeded' ? visible.length + ' dossier(s)' : 'Filtres de recherche'}</span>
+        <button className="btn btn-sm btn-outline-secondary" onClick={clearFilters} disabled={!Object.values(filters).some(Boolean)}>Réinitialiser</button>
       </div>
+    </div>
+    <DataState status={data.status} error={data.error} empty={!visible.length} emptyMessage="Aucun dossier ne correspond à votre recherche." onRetry={() => data.reload().catch(() => {})}>
+      <RepairTable items={visible} basePath={basePath} search={search} />
     </DataState>
   </section>
 }

@@ -1,0 +1,11 @@
+import { repairStatuses } from '../store/repairSelectors'
+
+const tones = {
+  ATTENTE_DEVIS: 'amber', ATTENTE_ACCORD: 'amber', DIAGNOSTIC: 'blue',
+  EN_REPARATION: 'blue', EN_TEST: 'blue', ACCEPTE: 'green',
+  REPARE: 'green', ECHEC: 'red', ANNULE: 'red',
+}
+
+export default function RepairStatus({ status }) {
+  return <span className="status-pill" data-tone={tones[status]}>{repairStatuses[status] || status}</span>
+}

@@ -1,13 +1,15 @@
-export default function DataState({ status, error, onRetry, empty, children }) {
-  if (status === 'idle' || status === 'loading') {
-    return <p role="status"><span className="spinner-border spinner-border-sm me-2" />Chargement…</p>
-  }
-  if (status === 'failed') {
-    return <div className="alert alert-danger" role="alert">
-      <p>{error}</p>
-      <button className="btn btn-outline-danger btn-sm" onClick={onRetry}>Réessayer</button>
-    </div>
-  }
-  if (empty) return <p className="text-secondary">Aucun résultat.</p>
+export default function DataState({ status, error, onRetry, empty, emptyMessage = 'Aucun résultat.', children }) {
+  if (status === 'idle' || status === 'loading') return <div className="state-panel" role="status">
+    <span className="spinner-border spinner-border-sm text-success me-2" aria-hidden="true" />Chargement…
+  </div>
+  if (status === 'failed') return <div className="state-panel" role="alert">
+    <h2 className="h6 text-danger">Chargement impossible</h2>
+    <p className="text-secondary">{error}</p>
+    <button className="btn btn-outline-secondary btn-sm" onClick={onRetry}>Réessayer</button>
+  </div>
+  if (empty) return <div className="state-panel">
+    <h2 className="h6">Aucun élément à afficher</h2>
+    <p className="text-secondary small mb-0">{emptyMessage}</p>
+  </div>
   return children
 }

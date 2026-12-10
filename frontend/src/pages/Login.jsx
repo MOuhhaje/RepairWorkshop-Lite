@@ -33,16 +33,17 @@ export default function Login() {
   }
 
   return (
-    <main className="container py-5">
-      <form className="card shadow-sm p-4 mx-auto connection-card" onSubmit={submit}>
+    <main className="login-screen">
+      <form className="card p-4 p-sm-5 connection-card" onSubmit={submit}>
         <img className="mb-4 align-self-start" src={logo} alt="RepairFlow" width="180" />
-        <h1 className="h4">Connexion</h1>
+        <h1 className="h3 mb-2">Connexion</h1>
+        <p className="text-secondary mb-4">Accédez à votre espace RepairFlow.</p>
         {error && <div className="alert alert-danger" role="alert">{error}</div>}
         <label htmlFor="email" className="form-label">Adresse e-mail</label>
-        <input id="email" type="email" className="form-control mb-3" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} required />
+        <input id="email" type="email" className="form-control mb-3" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} required disabled={busy} />
         <label htmlFor="password" className="form-label">Mot de passe</label>
         <input id="password" type="password" className="form-control mb-3" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} required />
-        <button className="btn btn-success" disabled={busy}>{busy ? 'Connexion…' : 'Se connecter'}</button>
+        <button className="btn btn-success w-100 mt-2" disabled={busy}>{busy ? 'Connexion…' : 'Se connecter'}</button>
       </form>
     </main>
   )
