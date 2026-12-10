@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/health', fn () => response()->json(['status' => 'ok', 'message' => 'API RepairWorkshop Lite disponible.']));
 
-Route::middleware('auth:sanctum')->group(function () {
+Route::middleware(['auth:sanctum', 'active'])->group(function () {
     Route::get('/user', [AuthController::class, 'user']);
 
     Route::get('/repairs', [RepairController::class, 'index']);
@@ -31,6 +31,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/repairs/{repair}/pay', [RepairController::class, 'pay']);
         Route::post('/repairs/{repair}/close', [RepairController::class, 'close']);
         Route::get('/dashboard/access', fn () => response()->json(['allowed' => true]));
+        Route::patch('/clients/{client}/status', [ClientController::class, 'status']);
         Route::apiResource('clients', ClientController::class)->except('destroy');
         Route::apiResource('devices', DeviceController::class);
         Route::apiResource('parts', PartController::class);

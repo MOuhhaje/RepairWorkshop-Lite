@@ -12,6 +12,7 @@ const fields = [
 const columns = [
   { label: 'Nom', value: item => item.name },
   { label: 'E-mail', value: item => item.email },
+  { label: 'Statut', value: item => item.active ? 'Actif' : 'Inactif', render: item => <span className="status-pill" data-tone={item.active ? 'green' : 'red'}>{item.active ? 'Actif' : 'Inactif'}</span> },
 ]
 
 export default function Clients() {
@@ -25,5 +26,8 @@ export default function Clients() {
     await data.reload().catch(() => {})
   }
 
-  return <CrudPage title="Clients" description="Gérez les comptes clients et leurs coordonnées." data={data} fields={fields} columns={columns} onSave={save} />
+  return <CrudPage title="Clients" description="Gérez les comptes clients et leurs coordonnées." data={data} fields={fields} columns={columns} onSave={save} extraAction={async item => {
+      await api.patch('/clients/' + item.id + '/status', { active: !item.active })
+      await data.reload()
+    }} extraLabel={item => item.active ? 'Désactiver' : 'Activer'} />
 }

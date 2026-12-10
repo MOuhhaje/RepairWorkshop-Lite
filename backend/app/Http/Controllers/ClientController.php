@@ -4,11 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
 class ClientController extends Controller
 {
-    private const FIELDS = ['id', 'name', 'email', 'role'];
+    private const FIELDS = ['id', 'name', 'email', 'role', 'active'];
 
     public function index()
     {
@@ -37,6 +38,22 @@ class ClientController extends Controller
         abort_unless($client->role === 'client', 404);
 
         return $client->only(self::FIELDS);
+    }
+
+    public function status(Request $request, User $client)
+    {
+        abort_unless($client->role === 'client', 404);
+        $data = $request->validate(['active' => ['required', 'boolean']]);
+
+        return DB::transaction(function () use ($client, $data) {
+            $client->update($data);
+            if (! $client->active && config('session.driver') === 'database') {
+                DB::connection(config('session.connection'))
+                    ->table(config('session.table', 'sessions'))
+                    ->where('user_id', $client->id)->delete();
+            }
+            return $client->only(self::FIELDS);
+        });
     }
 
     public function update(Request $request, User $client)

@@ -21,6 +21,16 @@ class AuthController extends Controller
             ]);
         }
 
+        if (! Auth::user()->active) {
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            throw ValidationException::withMessages([
+                'email' => 'Compte désactivé. Contactez le gérant.',
+            ]);
+        }
+
         $request->session()->regenerate();
 
         return response()->json(['message' => 'Connexion réussie.']);

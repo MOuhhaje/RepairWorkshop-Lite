@@ -18,7 +18,7 @@ function Field({ field, value, onChange, disabled }) {
   </div>
 }
 
-export default function CrudPage({ title, description, data, columns, fields, onSave, onDelete, createDisabled = false, children }) {
+export default function CrudPage({ title, description, data, columns, fields, onSave, onDelete, extraAction, extraLabel, createDisabled = false, children }) {
   const [query, setQuery] = useState('')
   const [editing, setEditing] = useState(null)
   const [values, setValues] = useState({})
@@ -88,6 +88,9 @@ export default function CrudPage({ title, description, data, columns, fields, on
       empty={!visible.length} emptyMessage={query ? 'Essayez une autre recherche.' : 'Utilisez Ajouter pour créer votre premier élément.'}>
       <DataTable columns={columns} items={visible} actions={item => <>
         <button className="btn btn-outline-secondary btn-sm" disabled={disabled} onClick={() => open(item)}>Modifier</button>
+        {extraAction && <button className="btn btn-outline-secondary btn-sm" disabled={busy} onClick={() => {
+          if (window.confirm('Confirmer le changement de statut ?')) run(() => extraAction(item), 'Statut mis à jour.')
+        }}>{extraLabel(item)}</button>}
         {onDelete && <button className="btn btn-outline-danger btn-sm" disabled={busy} onClick={() => remove(item)}>Supprimer</button>}
       </>} />
     </DataState>
