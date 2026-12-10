@@ -35,7 +35,7 @@ Première et dernière dates d'auteur : 10 décembre 2026, 15:58:40 UTC et 18:47
 
 ### Organisation et contribution
 
-Oussama MOUHHAJE déclare avoir réalisé le projet individuellement et pris en charge toutes les tâches : analyse fonctionnelle, conception UML et technique, installation, backend, frontend, Redux, intégration, tests, corrections, interface et documentation. L'aide de ChatGPT a été utilisée au cours de ces travaux ; le réalisateur a exécuté et validé la recette locale. L'autorisation de travailler individuellement reste à confirmer auprès du formateur.
+Oussama MOUHHAJE déclare avoir réalisé le projet individuellement et pris en charge toutes les tâches : analyse fonctionnelle, conception UML et technique, installation, backend, frontend, Redux, intégration, tests, corrections, interface et documentation. L'aide de ChatGPT a été utilisée au cours de ces travaux ; le réalisateur a exécuté et validé la recette locale.
 
 ### Temps de travail
 
@@ -86,4 +86,4 @@ Retour d'expérience validé par Oussama MOUHHAJE :
 
 ## 5. État avant remise
 
-Bilan complété avec les mesures du dépôt et les informations personnelles confirmées par le réalisateur. Les 28 heures restent estimées. L'autorisation du travail individuel, les captures réelles, la démonstration de la régularité des commits et le déploiement public restent à valider. Les exemples d'utilisation de l'IA seront préparés pour la soutenance. Le document de conception paginé doit être synchronisé avec l'organisation désormais déclarée.
+Bilan complété avec les mesures du dépôt et les informations personnelles confirmées par le réalisateur. Les 28 heures restent estimées. Les captures réelles, la démonstration de la régularité des commits et le déploiement public restent à valider. Les exemples d'utilisation de l'IA seront préparés pour la soutenance. Le document de conception paginé est synchronisé avec l'organisation déclarée.

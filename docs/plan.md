@@ -18,3 +18,7 @@ Phases fonctionnelles 1–7 et extensions (refonte UI, activation, FR/EN/AR, th�
 ## Décision de finalisation
 
 Le développeur a choisi de ne pas produire de WBS, Gantt, PERT, Product Backlog ou Sprint Backlog distincts, non exigés comme livrables par le cahier OFPPT. La répartition du travail et la prévention des conflits Git restent obligatoires dans la conception. Après le CDCF, les règles et les 13 sources UML, les annexes techniques sont disponibles : architecture-technique.md, redux.md et api-et-securite.md. Prochain livrable : conception paginée de 3 à 6 pages, puis README, bilan et soutenance. Déploiement toujours bloqué par la sécurité Router v6.
+
+## Mise à jour de la livraison
+
+Conception paginée (six pages) et bilan finalisés. Oussama MOUHHAJE : réalisation individuelle, ensemble des tâches, 28 heures estimées. README : trois captures réelles à intégrer. Restent le déploiement sécurisé et la soutenance.

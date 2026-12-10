@@ -86,7 +86,7 @@ Multi-ateliers, gestion autonome des techniciens, inscription libre, réinitiali
 
 ## 8. Réception et limites
 
-Le développeur a confirmé les 46 tests Laravel, 51 tests frontend, build, comptes actifs/inactifs, thèmes, langues et quatre documents imprimés. Ces résultats sont déclaratifs ; ils n'ont pas été réexécutés dans l'environnement de rédaction. React Router v6 est conservé conformément au référentiel ; les vulnérabilités signalées restent non résolues et empêchent de considérer la livraison publique comme validée. La répartition réelle du travail, les captures, le bilan chiffré et la régularité temporelle des commits doivent être renseignés à partir de preuves réelles.
+Le développeur a confirmé les 46 tests Laravel, 51 tests frontend, build, comptes actifs/inactifs, thèmes, langues et quatre documents imprimés. Ces résultats sont déclaratifs ; ils n'ont pas été réexécutés dans l'environnement de rédaction. React Router v6 est conservé conformément au référentiel ; les vulnérabilités signalées restent non résolues et empêchent de considérer la livraison publique comme validée. La contribution individuelle et le bilan chiffré sont renseignés. Les captures et la régularité temporelle des commits restent à documenter.
 
 ## 9. Sources de traçabilité
 

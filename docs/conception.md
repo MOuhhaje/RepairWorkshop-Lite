@@ -282,14 +282,14 @@ Provider(store) > BrowserRouter > PreferencesProvider > App
 
 ## 6. Organisation
 
-Binôme normalement obligatoire selon le cahier des charges. Répartition proposée (noms à confirmer) : membre A frontend clients/appareils et Redux ; membre B backend et réparations/stock ; intégration et revue mutuelle. Branches courtes, commits lisibles et réguliers, éviter les modifications concurrentes sur les mêmes fichiers. Document final de 3 à 6 pages, README complet, bilan réel, déploiement et 15 min de soutenance. La répartition proposée n'est pas une attribution réelle : noms, contributions et éventuelle dérogation restent à confirmer. Le code, les tests et les extensions ont été réalisés ; l'utilisateur confirme la recette locale 9/10.
+Oussama MOUHHAJE a réalisé le projet individuellement et pris en charge toutes les tâches : analyse, conception, installation, développement, intégration, tests et documentation. Temps estimé : 28 heures (7 jours × 4 h/jour). Organisation Git : branches courtes, commits lisibles et synchronisation avec main pour limiter les conflits. ChatGPT a assisté la conception, le code et la documentation ; le réalisateur a validé la recette locale 9/10.
 
 
 ## 7. Validation et limites
 
 Le développeur confirme 46 tests Laravel et 51 tests Vitest passants (97 au total), build et les contrôles manuels des comptes, thèmes, langues et quatre documents. Le rédacteur n'a pas réexécuté ces tests. Le contrôle exhaustif serveur coupé, la preuve du voyage dans le temps Redux, les captures réelles et F5 sur une route en ligne restent à documenter.
 
-React Router v6 reste conforme au référentiel, mais les deux vulnérabilités signalées par npm audit ne sont pas corrigées. Déploiement public non validé ; demander l'autorisation d'une version majeure sécurisée ou une solution compatible. Le seuil de 20 commits est dépassé ; répartition temporelle et contributions individuelles à prouver. La version paginée de 3 à 6 pages, les UML détaillés et le bilan seront finalisés sans inventer de données.
+React Router v6 reste conforme au référentiel, mais les deux vulnérabilités signalées par npm audit ne sont pas corrigées. Déploiement public non validé ; demander l'autorisation d'une version majeure sécurisée ou une solution compatible. Le seuil de 20 commits est dépassé ; répartition temporelle à démontrer. La conception paginée de six pages, les 13 sources UML et le bilan chiffré sont disponibles.
 
 ## 8. Annexes UML finales
 
