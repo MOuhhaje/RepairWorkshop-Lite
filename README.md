@@ -161,10 +161,14 @@ Documentation : [conception source](docs/conception.md) · [UML (13 sources)](do
 
 ## 9. Qui a fait quoi
 
-La répartition individuelle et les noms du binôme restent à confirmer par les membres concernés. Le relevé Git au commit 058994d contient 46 commits associés au compte MOuhhaje, tous datés du 10 décembre 2026. Ce relevé ne prouve pas l'identité de la personne ayant réalisé chaque tâche ni une répartition régulière. Le cahier exige une organisation en binôme, sauf modalité autorisée par le formateur. Aucune contribution fictive n'est attribuée.
+**Réalisateur : Oussama MOUHHAJE — travail individuel.** Il déclare avoir pris en charge l'ensemble des tâches du projet : analyse et conception, modélisation des données, installation de l'environnement, développement Laravel et React/Redux, intégration, tests, corrections, améliorations de l'interface et documentation.
 
-L'aide de ChatGPT a été utilisée pour la conception, le développement, la refactorisation, les tests proposés et la documentation ; le développeur a exécuté la recette locale. Les contributions précises, le temps estimé et le retour d'expérience personnel restent à renseigner. Voir [bilan chiffré](docs/bilan-chiffre.md).
+L'aide de ChatGPT a été utilisée pour la conception, la génération et la refactorisation du code, les tests proposés et la rédaction documentaire. Le développeur a exécuté la recette locale et validé les fonctionnalités. Le travail individuel est déclaré par le réalisateur ; la dérogation à la modalité de travail en binôme prévue par le cahier OFPPT reste à confirmer auprès du formateur.
+
+**Temps estimé :** une semaine à raison de 4 heures par jour, soit 28 heures (7 × 4). Cette durée est une estimation personnelle, pas un relevé horaire. Le relevé Git au commit 5a0ee0c contient 47 commits associés au compte MOuhhaje, tous datés du 10 décembre 2026. Le nombre minimal est atteint, mais la répartition temporelle exigée n'est pas démontrée.
+
+Les difficultés principales ont concerné l'installation, la compatibilité des dépendances et les tests automatisés. Les CRUD, Eloquent, Redux Toolkit, Bootstrap et l'impression native du navigateur ont facilité la réalisation. Le détail et le retour d'expérience validé par le réalisateur figurent dans le [bilan chiffré](docs/bilan-chiffre.md).
 
 ---
 
-Livraison : lien du dépôt, document de conception de six pages produit séparément en PDF et Word, README et bilan. Les captures réelles, les informations de répartition et l'URL de déploiement restent à compléter.
+Livraison : lien du dépôt, document de conception de six pages produit séparément en PDF et Word, README et bilan. Les trois captures réelles, l'autorisation du travail individuel et l'URL de déploiement restent à compléter. La version paginée du document de conception doit être synchronisée avec la répartition désormais déclarée.
