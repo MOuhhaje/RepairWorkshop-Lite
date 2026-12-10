@@ -5,7 +5,7 @@ Application web de suivi des clients, appareils, réparations, devis et pièces.
 Version pédagogique simplifiée de [RepairWorkshop](https://github.com/MOuhhaje/RepairWorkshop).
 
 ## État actuel
-Conception, initialisation et authentification validées localement par le développeur (7 tests backend, 6 tests frontend et connexion des trois rôles). Phase 4 : gestion des clients, appareils et pièces implémentée, nouveaux tests à exécuter.
+Phases 1 à 4 validées au niveau des tests et du build : 17 tests backend et 12 frontend passés, build Vite réussi. Phase 5 : dossiers, affectation, diagnostic, devis, décision client, stock transactionnel et tests techniques implémentés ; vérification locale à faire.
 
 ## Technologies retenues
 React (JavaScript), Vite, Redux Toolkit, React Router v6, Bootstrap CSS, Axios, Laravel, Sanctum et MySQL. Vitest pour les tests frontend ; tests Laravel pour les règles serveur. Installation locale, sans Docker.
@@ -51,7 +51,7 @@ Ouvrir http://localhost:5173 (utiliser localhost, pas 127.0.0.1, côté navigate
 
 ### Tests
 
-Backend : `php artisan test` depuis backend. Frontend : `npm test` et `npm run build` depuis frontend. 16 tests backend (7 précédents + 9 de gestion) et 12 tests frontend (6 précédents + 6 de gestion) sont écrits. Les 13 tests précédents ont été confirmés localement par le développeur ; les 15 nouveaux tests restent à exécuter. SQLite en mémoire pour les tests backend, MySQL pour l'application. Après installation, conserver composer.lock et package-lock.json dans Git.
+Backend : `php artisan test` depuis backend. Frontend : `npm test` et `npm run build` depuis frontend. 27 tests backend et 20 tests frontend écrits. Les 29 tests des phases précédentes ont été confirmés localement ; les 18 nouveaux tests restent à exécuter. SQLite en mémoire pour les tests backend, MySQL pour l'application. Après installation, conserver composer.lock et package-lock.json dans Git.
 
 L'environnement de travail n'a pas accès aux registres de dépendances ; les commandes ci-dessus restent à valider sur une machine connectée. La configuration de production (routage SPA F5, proxy et HTTPS) sera traitée au déploiement.
 
@@ -70,10 +70,10 @@ Mot de passe de démonstration commun : `DemoPassword2026!`. Ne jamais utiliser 
 Scaffold Laravel standard, endpoint GET /api/health, projet React/Vite, Bootstrap et logo, Redux Provider/store et thunk avec trois états, écran de vérification API avec erreur et réessai, route d'accueil et 404. Authentification par session, middleware de rôle, seeder fictif, formulaire de connexion et routes protégées validés localement. Gestion des clients (liste, création, consultation API, modification), appareils et pièces (CRUD complet), recherche locale, formulaires Bootstrap, états de chargement/erreur/vide/rempli, confirmation de suppression et Redux ajoutés. Routes gérant : /clients, /devices, /parts. Le mot de passe initial du client reste hors Redux ; la création utilise Axios puis recharge la liste par thunk.
 
 ## Fonctionnalités non réalisées
-Réparations, devis, paiements, règles métier associées, dashboard calculé, filtres combinés dans l'URL, second hook et déploiement restent à développer. Les écrans dashboard et réparations restent provisoires. Les contraintes de suppression liées aux futurs dossiers/devis seront validées après création de leurs tables. Les fonctions avancées du dépôt original sont exclues du périmètre pédagogique (voir conception).
+Paiements, restitution, dashboard calculé et déploiement restent à développer. Les dossiers restent actifs jusqu'à la future clôture de phase 6. Les fonctions avancées du dépôt original sont exclues du périmètre pédagogique (voir conception).
 
 ## Bugs connus
-React Router v6 conservé pour respecter le cahier des charges ; audit npm local signale encore deux vulnérabilités liées au routeur. Développement local uniquement avec données fictives ; pas de déploiement public avant résolution. Nouvelles migrations, tests et écrans de gestion non encore vérifiés à l'exécution. Les fichiers de verrouillage locaux doivent être synchronisés si nécessaire.
+React Router v6 conservé pour respecter le cahier des charges ; audit npm local signale encore deux vulnérabilités liées au routeur. Développement local uniquement avec données fictives ; pas de déploiement public avant résolution. Nouvelles migrations, tests et écrans de réparation non encore vérifiés à l'exécution. Les écrans CRUD ont passé les tests et le build ; vérification manuelle exhaustive non confirmée. Les fichiers de verrouillage locaux doivent être synchronisés si nécessaire.
 
 ## Captures d'écran
 À ajouter après réalisation (3 minimum).
@@ -83,3 +83,9 @@ React Router v6 conservé pour respecter le cahier des charges ; audit npm local
 
 ## Répartition du travail
 À confirmer selon le binôme réel et les autorisations du formateur. Aucun travail fictif attribué.
+
+## Phase 5 — Dossiers et devis
+
+Le gérant crée le dossier, affecte un technicien et soumet un devis unique après diagnostic. Le client propriétaire accepte ou refuse ; le refus passe directement à ANNULE. Le technicien affecté démarre uniquement après accord, avec contrôle de toutes les pièces et décrément transactionnel. Après les tests, REPARE, ECHEC ou reprise sans nouveau décrément. Les montants sont calculés en centimes et les prix unitaires sont conservés dans les lignes. Un appareil avec historique ne peut pas changer de propriétaire, ni être supprimé ; une pièce utilisée dans un devis ne peut pas être supprimée. La clôture et le paiement sont reportés à la phase 6.
+
+Routes : `/repairs`, `/repairs/:id`, `/my-repairs`, `/my-repairs/:id`. Les filtres `q`, `status`, `type` sont dans l'URL et combinés par un sélecteur `createSelector`. `useQueryFilters` est utilisé par les deux listes, `useLoadData` par plusieurs écrans.
