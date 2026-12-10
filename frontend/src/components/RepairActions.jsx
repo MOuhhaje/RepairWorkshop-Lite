@@ -3,6 +3,7 @@ import api from '../api'
 import useLoadData from '../hooks/useLoadData'
 import { fetchParts, selectParts } from '../store/partsSlice'
 import DataState from './DataState'
+import PaymentActions from './PaymentActions'
 
 function Assign({ repair, perform, busy }) {
   const [technicians, setTechnicians] = useState([])
@@ -71,6 +72,7 @@ function QuoteForm({ perform, busy }) {
 
 export default function RepairActions({ repair, role, perform, busy }) {
   const status = repair.status
+  if (role === 'gerant' && ['REPARE', 'ECHEC', 'ANNULE', 'CLOTURE'].includes(status)) return <PaymentActions repair={repair} perform={perform} busy={busy} />
   if (role === 'gerant' && ['RECU', 'DIAGNOSTIC'].includes(status)) return <Assign repair={repair} perform={perform} busy={busy} />
   if (role === 'gerant' && status === 'ATTENTE_DEVIS') return <QuoteForm perform={perform} busy={busy} />
   if (role === 'technicien' && status === 'DIAGNOSTIC') return <Diagnosis perform={perform} busy={busy} />

@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { Link, useParams } from 'react-router-dom'
 import DataState from '../components/DataState'
 import RepairActions from '../components/RepairActions'
+import PaymentPanel from '../components/PaymentPanel'
 import { selectAuth } from '../store/authSlice'
 import { fetchRepair, changeRepair, selectRepairs } from '../store/repairsSlice'
 import { repairStatuses } from '../store/repairSelectors'
@@ -45,6 +46,7 @@ function Details({ repair, role }) {
         <p className="mb-0"><strong>Total : {quote.total} MAD</strong></p>
       </> : <p className="text-secondary mb-0">Aucun devis soumis.</p>}
     </div>
+    {role !== 'technicien' && <PaymentPanel repair={repair} />}
     <div className="card p-3">
       <h2 className="h5">Actions</h2>
       {error && <div className="alert alert-danger" role="alert">{error}</div>}
