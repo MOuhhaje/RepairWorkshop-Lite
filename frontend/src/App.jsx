@@ -10,6 +10,7 @@ import Parts from './pages/Parts'
 import Repairs from './pages/Repairs'
 import MyRepairs from './pages/MyRepairs'
 import RepairDetail from './pages/RepairDetail'
+import Dashboard from './pages/Dashboard'
 import ProtectedRoute from './components/ProtectedRoute'
 import Layout from './components/Layout'
 
@@ -41,7 +42,7 @@ export default function App() {
             <Route path="/clients" element={<Clients />} />
             <Route path="/devices" element={<Devices />} />
             <Route path="/parts" element={<Parts />} />
-            <Route path="/dashboard" element={<><h1>Tableau de bord</h1><p>Les indicateurs seront ajoutés plus tard.</p></>} />
+            <Route path="/dashboard" element={<Dashboard />} />
           </Route>
           <Route element={<ProtectedRoute roles={['gerant', 'technicien']} />}>
             <Route path="/repairs" element={<Repairs />} />
