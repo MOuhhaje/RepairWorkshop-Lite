@@ -18,7 +18,7 @@ Légende : « confirmé » = résultat communiqué par le développeur ; « impl
 | React Router v6, six routes, useParams, protection, Outlet, 404 | Implémenté ; conserver v6 conformément au cahier, vulnérabilités non résolues |
 | Bootstrap, animation, asset src/assets | Présents dans le code ; vérifier visuellement |
 | Deux hooks utilisés chacun au moins deux fois | useLoadData sur plusieurs écrans et useQueryFilters sur deux listes |
-| Six tests passants minimum | 29 confirmés (17 backend + 12 frontend) jusqu'à phase 4 ; 92 écrits au total, résultats ultérieurs à confirmer |
+| Six tests passants minimum | 29 confirmés (17 backend + 12 frontend) jusqu'à phase 4 ; 97 écrits au total, résultats ultérieurs à confirmer |
 | Quatre états sur chaque écran de données | Implémentés ; test exhaustif serveur coupé et réessai à faire |
 
 ## Livraison
@@ -33,7 +33,7 @@ Légende : « confirmé » = résultat communiqué par le développeur ; « impl
 ## Validation locale finale
 
 1. Lancer les migrations sans effacer les données : php artisan migrate.
-2. Exécuter php artisan test (46 tests attendus), npm test (46 tests attendus), npm run build.
+2. Exécuter php artisan test (46 tests attendus), npm test (51 tests attendus), npm run build.
 3. Tester le dashboard vide puis avec des dossiers payés, impayés, annulés, échoués et clôturés ; recalculer les quatre KPI à la main.
 4. Combiner recherche, statut et type, copier l'URL dans un nouvel onglet et actualiser.
 5. Arrêter Laravel pendant une consultation, vérifier le message et le bouton Réessayer ; redémarrer Laravel et réessayer.
@@ -49,3 +49,9 @@ Légende : « confirmé » = résultat communiqué par le développeur ; « impl
 - [ ] Activer/désactiver un client, vérifier connexion et session existante, puis réactiver.
 - [ ] Vérifier le thème sombre et la persistance après actualisation.
 - [ ] Vérifier FR/EN/AR, la direction RTL, les formulaires, tableaux et messages de validation.
+
+## Documents imprimables
+
+- [ ] Vérifier l’aperçu et l’impression A4 des quatre documents, en FR/EN/AR et thème sombre.
+- [ ] Vérifier les devis longs (plusieurs pages), les prix historiques et l’absence de reçu avant paiement.
+- [ ] Vérifier les droits gérant/client et la restitution gratuite sans reçu de paiement.

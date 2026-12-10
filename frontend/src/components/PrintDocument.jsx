@@ -85,7 +85,7 @@ export default function PrintDocument({ repair, type, onBack }) {
         <Fields rows={[
           ['Date de restitution', date(repair.closed_at)],
           ['Statut', t('Clôturé')],
-          ['Résultat du test', t(restitutionResult(repair))],
+          ['Résultat du dossier', t(restitutionResult(repair))],
           ['Montant encaissé', <bdi>{repair.payment?.amount ?? '0.00'} MAD</bdi>],
         ]} />
         <p className="document-note">{t('Appareil restitué et dossier clôturé.')}</p>

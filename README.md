@@ -51,7 +51,7 @@ Ouvrir http://localhost:5173 (utiliser localhost, pas 127.0.0.1, côté navigate
 
 ### Tests
 
-Backend : `php artisan test` depuis backend. Frontend : `npm test` et `npm run build` depuis frontend. 46 tests backend et 46 tests frontend écrits. Les 29 tests des phases 1 à 4 ont été confirmés localement et les 13 contrôles manuels de phase 5 sont validés ; les sorties détaillées des tests automatisés des phases 5 à 7 et de la refonte restent à confirmer. SQLite en mémoire pour les tests backend, MySQL pour l'application. Après installation, conserver composer.lock et package-lock.json dans Git.
+Backend : `php artisan test` depuis backend. Frontend : `npm test` et `npm run build` depuis frontend. 46 tests backend et 51 tests frontend écrits. Les 29 tests des phases 1 à 4 ont été confirmés localement et les 13 contrôles manuels de phase 5 sont validés ; les sorties détaillées des tests automatisés des phases 5 à 7 et de la refonte restent à confirmer. SQLite en mémoire pour les tests backend, MySQL pour l'application. Après installation, conserver composer.lock et package-lock.json dans Git.
 
 L'environnement de travail n'a pas accès aux registres de dépendances ; les commandes ci-dessus restent à valider sur une machine connectée. La configuration de production (routage SPA F5, proxy et HTTPS) sera traitée au déploiement.
 
@@ -111,3 +111,7 @@ Voir [docs/audit.md](docs/audit.md). Les contrôles de stock et de session ont �
 ## Comptes et préférences
 
 Le gérant peut activer/désactiver un client sans supprimer ses données. Une migration ajoute `users.active` (vrai par défaut). Un compte inactif ne peut pas se connecter ni accéder aux API protégées ; les sessions stockées en base sont supprimées à la désactivation. L’interface propose les thèmes clair/sombre et les langues FR/EN/AR, avec direction RTL en arabe. Les préférences restent en localStorage, hors Redux. Les libellés et messages métier connus sont traduits côté React ; Laravel choisit la langue des validations via Accept-Language. Les données saisies ne sont pas traduites. Aucun nouveau paquet. Relancer `php artisan migrate`, `php artisan test`, `npm test` et `npm run build` ; vérifier chaque rôle et langue dans le navigateur.
+
+## Impression des documents
+
+Depuis le détail d’un dossier, le gérant et le client propriétaire peuvent prévisualiser puis imprimer le bon de réception, le devis soumis (avec statut et prix historiques), le reçu de paiement enregistré et le bon de restitution après clôture. Les documents utilisent les identifiants existants (REC, DEV, PAY, RET), la langue active FR/EN/AR et une feuille A4 blanche indépendamment du thème. L’impression / enregistrement PDF est géré par le navigateur. Aucun fichier PDF n’est stocké, aucun paiement ni statut n’est modifié. Les techniciens n’ont pas accès à cette section. Les documents sont des justificatifs opérationnels, pas des factures fiscales ni des archives immuables : les noms et références descriptives suivent les données actuelles. Cinq tests frontend vérifient les règles de disponibilité, les références, les montants et les traductions. Vérifier les aperçus réels, les documents longs et le PDF RTL dans le navigateur avant livraison.
