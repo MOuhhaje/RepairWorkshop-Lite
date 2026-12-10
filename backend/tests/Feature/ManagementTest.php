@@ -62,6 +62,17 @@ class ManagementTest extends TestCase
         ])->assertUnprocessable()->assertJsonValidationErrors('email');
     }
 
+    public function test_client_password_cannot_exceed_bcrypt_byte_limit(): void
+    {
+        $this->actingAs($this->account('gerant'));
+        $this->postJson('/api/clients', [
+            'name' => 'Client',
+            'email' => 'new@example.test',
+            'password' => str_repeat('é', 40),
+        ])->assertUnprocessable()->assertJsonValidationErrors('password');
+        $this->assertDatabaseMissing('users', ['email' => 'new@example.test']);
+    }
+
     public function test_manager_cannot_edit_a_technician_through_client_endpoint(): void
     {
         $this->actingAs($this->account('gerant'));

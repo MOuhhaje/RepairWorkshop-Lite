@@ -20,7 +20,11 @@ class ClientController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'string', 'min:8', 'max:72'],
+            'password' => ['bail', 'required', 'string', 'min:8', 'max:72', function ($attribute, $value, $fail) {
+                if (strlen($value) > 72 || str_contains($value, "\0")) {
+                    $fail('Le mot de passe doit contenir au maximum 72 octets, sans caractère nul.');
+                }
+            }],
         ]);
 
         $client = User::create([...$data, 'role' => 'client']);

@@ -179,6 +179,16 @@ class RepairTest extends TestCase
         $this->assertDatabaseHas('devices', ['id' => $this->device->id, 'client_id' => $this->client->id]);
     }
 
+    public function test_quote_rejects_malformed_part_lines(): void
+    {
+        $id = $this->diagnosed();
+        $this->actingAs($this->manager)->postJson("/api/repairs/{$id}/quote", [
+            'labor_cost' => '0.00',
+            'items' => [['part_id' => $this->part->id, 'quantity' => 1, 'unit_price' => '0.00']],
+        ])->assertUnprocessable();
+        $this->assertDatabaseCount('quotes', 0);
+    }
+
     public function test_quote_validates_duplicate_lines_and_allows_labor_only(): void
     {
         $id = $this->diagnosed();

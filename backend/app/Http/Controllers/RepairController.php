@@ -79,7 +79,8 @@ class RepairController extends Controller
     {
         $data = $request->validate([
             'labor_cost' => ['required', 'numeric', 'decimal:0,2', 'min:0', 'max:99999999.99'],
-            'items' => ['present', 'array', 'max:100'],
+            'items' => ['present', 'array', 'list', 'max:100'],
+            'items.*' => ['required', 'array:part_id,quantity'],
             'items.*.part_id' => ['required', 'integer', 'distinct', 'exists:parts,id'],
             'items.*.quantity' => ['required', 'integer', 'min:1', 'max:1000000'],
         ]);
