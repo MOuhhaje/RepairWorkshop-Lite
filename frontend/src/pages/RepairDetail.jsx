@@ -1,5 +1,8 @@
 import { usePreferences } from '../preferences'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import RepairDocuments from '../components/RepairDocuments'
+import PrintDocument from '../components/PrintDocument'
+import { availableDocuments } from '../documents'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import DataState from '../components/DataState'
@@ -34,6 +37,7 @@ function QuotePanel({ quote }) {
 }
 
 function Details({ repair, role }) {
+  const [documentType, setDocumentType] = useState(null)
   const { t } = usePreferences()
   const dispatch = useDispatch()
   const { busy, error, message, run } = useAsyncAction()
@@ -48,6 +52,10 @@ function Details({ repair, role }) {
     ['Diagnostic', repair.diagnosis || t("En attente")],
     ['Résultat du test', repair.test_result ? (repair.test_result === 'reussi' ? t("Réussi") : t("Échec")) : t("En attente")],
   ]
+
+  if (availableDocuments(repair, role).includes(documentType)) {
+    return <PrintDocument repair={repair} type={documentType} onBack={() => setDocumentType(null)} />
+  }
 
   return <>
     <PageHeader title={t('Dossier n°') + ' ' + repair.id} description={[repair.device?.brand, repair.device?.model].filter(Boolean).join(' ')}>
@@ -68,6 +76,7 @@ function Details({ repair, role }) {
         <QuotePanel quote={repair.quote} />
       </div>
       <div className="col-xl-4">
+        <RepairDocuments repair={repair} role={role} onSelect={setDocumentType} />
         {role !== 'technicien' && <PaymentPanel repair={repair} />}
         <div className="card p-3 p-md-4">
           <h2 className="h5 mb-3">{t("Actions disponibles")}</h2>
@@ -90,7 +99,7 @@ export default function RepairDetail() {
   const status = detailStatus === 'succeeded' && !current ? 'loading' : detailStatus
   const back = (user.role === 'client' ? '/my-repairs' : '/repairs') + search
   return <section>
-    <Link to={back} className="btn btn-sm btn-outline-secondary mb-3">{t("← Retour aux dossiers")}</Link>
+    <Link to={back} className="btn btn-sm btn-outline-secondary mb-3 print-hide">{t("← Retour aux dossiers")}</Link>
     <DataState status={status} error={detailError} empty={!current} onRetry={() => dispatch(fetchRepair(id))}>
       {current && <Details key={id} repair={current} role={user.role} />}
     </DataState>

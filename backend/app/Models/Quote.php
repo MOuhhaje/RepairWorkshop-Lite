@@ -8,7 +8,7 @@ class Quote extends Model
 {
     protected $fillable = ['repair_id', 'labor_cost', 'status', 'submitted_at', 'decided_at'];
     protected $appends = ['total'];
-    protected function casts(): array { return ['labor_cost' => 'decimal:2']; }
+    protected function casts(): array { return ['labor_cost' => 'decimal:2', 'submitted_at' => 'datetime', 'decided_at' => 'datetime']; }
     public function items(): HasMany { return $this->hasMany(QuoteItem::class); }
 
     public static function cents(string $amount): int
