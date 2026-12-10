@@ -294,3 +294,7 @@ React Router v6 reste conforme au référentiel, mais les deux vulnérabilités 
 ## 8. Annexes UML finales
 
 Voir [index de conception UML](uml/README.md) : 13 sources PlantUML autonomes, dont huit séquences, activité, états et schéma relationnel. Ces sources remplacent les anciennes vues préliminaires en cas de différence ; les vues Mermaid intégrées restent des résumés. Export graphique et mise en page de 3 à 6 pages à réaliser.
+
+## 9. Références techniques finales
+
+[Architecture, routes et composants](architecture-technique.md), [Redux : état, actions et sélecteurs](redux.md), [API et sécurité](api-et-securite.md). Ces trois annexes documentent le code e183ac4 vérifié sur main f7e6e5d. 6 slices, 18 thunks, 10 sélecteurs nommés exportés dont 4 mémorisés. Trois hooks dans hooks/ et usePreferences défini dans preferences.jsx (4 hooks au total). La mise en pages de la conception OFPPT devra synthétiser ces annexes en 3 à 6 pages, sans inclure un catalogue API exhaustif.

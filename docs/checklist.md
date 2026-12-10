@@ -62,3 +62,10 @@ Légende : « confirmé » = résultat communiqué par le développeur ; « impl
 - [x] [Source de conception synchronisée](conception.md) avec code e183ac4.
 - [x] UML détaillés : [13 sources PlantUML](uml/README.md).
 - [ ] Exporter les diagrammes et mettre en pages la conception finale.
+
+## Documentation technique
+
+- [x] [Architecture, routes, composants et hooks](architecture-technique.md).
+- [x] [État Redux, local et calculé, actions et sélecteurs](redux.md).
+- [x] [API et sécurité](api-et-securite.md).
+- [ ] Synthétiser les éléments obligatoires dans le document de conception de 3 à 6 pages ; compléter les preuves de livraison.

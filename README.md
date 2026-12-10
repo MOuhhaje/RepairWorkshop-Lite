@@ -128,3 +128,11 @@ Référence du code documenté : e183ac4. Recette locale déclarée 9/10 ; dépl
 ### Conception UML finale
 
 [13 sources PlantUML et index de traçabilité](docs/uml/README.md) : cas d'utilisation, classes, huit séquences, activité, états et schéma relationnel. Sources synchronisées avec le code, exports SVG/PNG à générer et contrôler avant la mise en page finale.
+
+## Documentation technique
+
+- [Architecture, routes React, composants et hooks](docs/architecture-technique.md)
+- [Redux Toolkit : état, 18 thunks et 10 sélecteurs exportés](docs/redux.md)
+- [API Laravel, droits et sécurité](docs/api-et-securite.md)
+
+Les documents détaillés sont des références pour la conception de 3 à 6 pages et la soutenance ; aucun nouveau service ni dépendance. Quatre hooks personnalisés au sens React (trois dans hooks/ et usePreferences dans preferences.jsx).
