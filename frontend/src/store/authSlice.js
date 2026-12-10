@@ -23,19 +23,26 @@ export const logout = createAsyncThunk('auth/logout', async (_, { rejectWithValu
 
 const authSlice = createSlice({
   name: 'auth',
-  initialState: { user: null, status: 'idle', error: null, loggingOut: false },
-  reducers: {},
+  initialState: { user: null, status: 'idle', error: null, loggingOut: false, requestId: null },
+  reducers: {
+    sessionExpired: () => ({ user: null, status: 'succeeded', error: null, loggingOut: false, requestId: null }),
+  },
   extraReducers: builder => {
     builder
-      .addCase(fetchUser.pending, state => {
+      .addCase(fetchUser.pending, (state, action) => {
+        state.requestId = action.meta.requestId
         state.status = 'loading'
         state.error = null
       })
       .addCase(fetchUser.fulfilled, (state, action) => {
+        if (state.requestId !== action.meta.requestId) return
+        state.requestId = null
         state.status = 'succeeded'
         state.user = action.payload
       })
       .addCase(fetchUser.rejected, (state, action) => {
+        if (state.requestId !== action.meta.requestId) return
+        state.requestId = null
         state.status = 'failed'
         state.error = action.payload
         state.user = null
@@ -47,6 +54,9 @@ const authSlice = createSlice({
       .addCase(logout.fulfilled, state => {
         state.loggingOut = false
         state.user = null
+        state.requestId = null
+        state.status = 'succeeded'
+        state.error = null
       })
       .addCase(logout.rejected, (state, action) => {
         state.loggingOut = false
@@ -55,6 +65,7 @@ const authSlice = createSlice({
   },
 })
 
+export const { sessionExpired } = authSlice.actions
 export const selectAuth = state => state.auth
 export const homeForRole = role => ({ gerant: '/dashboard', technicien: '/repairs', client: '/my-repairs' })[role] || '/403'
 export default authSlice.reducer

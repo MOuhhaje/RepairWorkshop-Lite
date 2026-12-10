@@ -42,7 +42,7 @@ export default function Login() {
         <label htmlFor="email" className="form-label">Adresse e-mail</label>
         <input id="email" type="email" className="form-control mb-3" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} required disabled={busy} />
         <label htmlFor="password" className="form-label">Mot de passe</label>
-        <input id="password" type="password" className="form-control mb-3" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} required />
+        <input id="password" type="password" className="form-control mb-3" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} required disabled={busy} />
         <button className="btn btn-success w-100 mt-2" disabled={busy}>{busy ? 'Connexion…' : 'Se connecter'}</button>
       </form>
     </main>

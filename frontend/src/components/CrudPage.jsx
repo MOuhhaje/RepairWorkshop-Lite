@@ -45,7 +45,7 @@ export default function CrudPage({ title, description, data, columns, fields, on
     event.preventDefault()
     const payload = Object.fromEntries(activeFields.map(field => [field.name, values[field.name]]))
     return run(async () => {
-      await onSave(editing.id, payload)
+      await onSave(editing.id, payload, editing)
       close()
     }, 'Enregistrement effectué.')
   }
@@ -77,9 +77,10 @@ export default function CrudPage({ title, description, data, columns, fields, on
     </form>}
     <div className="card p-3 mb-3">
       <label htmlFor="search" className="form-label">Rechercher</label>
-      <div className="d-flex gap-2">
-        <input id="search" type="search" className="form-control" placeholder="Rechercher dans la liste…" value={query} onChange={event => setQuery(event.target.value)} />
+      <div className="d-flex flex-wrap gap-2">
+        <input id="search" type="search" className="form-control flex-grow-1 w-auto" placeholder="Rechercher dans la liste…" value={query} onChange={event => setQuery(event.target.value)} />
         <button className="btn btn-outline-secondary" disabled={busy || !query} onClick={() => setQuery('')}>Effacer</button>
+        <button className="btn btn-outline-secondary" disabled={busy || data.status === 'loading'} onClick={() => { close(); clear(); data.reload().catch(() => {}) }}>Actualiser</button>
       </div>
       {data.status === 'succeeded' && <small className="text-secondary mt-2">{visible.length} résultat(s) sur {data.items.length}</small>}
     </div>

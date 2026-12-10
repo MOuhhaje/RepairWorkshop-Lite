@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import api from '../api'
 import { logout } from './authSlice'
+import { request } from './request'
 
 const initialState = {
   items: [], status: 'idle', error: null, requestId: null,
@@ -8,27 +9,17 @@ const initialState = {
   mutationId: null,
 }
 
-const message = error => error.response?.data?.message || 'Impossible de joindre le serveur.'
+export const fetchRepairs = createAsyncThunk('repairs/fetchRepairs', (_, context) =>
+  request(async () => (await api.get('/repairs')).data, context))
 
-export const fetchRepairs = createAsyncThunk('repairs/fetchRepairs', async (_, { rejectWithValue }) => {
-  try { return (await api.get('/repairs')).data }
-  catch (error) { return rejectWithValue(message(error)) }
-})
+export const fetchRepair = createAsyncThunk('repairs/fetchRepair', (id, context) =>
+  request(async () => (await api.get('/repairs/' + id)).data, context))
 
-export const fetchRepair = createAsyncThunk('repairs/fetchRepair', async (id, { rejectWithValue }) => {
-  try { return (await api.get('/repairs/' + id)).data }
-  catch (error) { return rejectWithValue(message(error)) }
-})
+export const createRepair = createAsyncThunk('repairs/createRepair', (values, context) =>
+  request(async () => (await api.post('/repairs', values)).data, context))
 
-export const createRepair = createAsyncThunk('repairs/createRepair', async (values, { rejectWithValue }) => {
-  try { return (await api.post('/repairs', values)).data }
-  catch (error) { return rejectWithValue(message(error)) }
-})
-
-export const changeRepair = createAsyncThunk('repairs/changeRepair', async ({ id, action, values = {} }, { rejectWithValue }) => {
-  try { return (await api.post('/repairs/' + id + '/' + action, values)).data }
-  catch (error) { return rejectWithValue(message(error)) }
-})
+export const changeRepair = createAsyncThunk('repairs/changeRepair', ({ id, action, values = {} }, context) =>
+  request(async () => (await api.post('/repairs/' + id + '/' + action, values)).data, context))
 
 const repairsSlice = createSlice({
   name: 'repairs',
