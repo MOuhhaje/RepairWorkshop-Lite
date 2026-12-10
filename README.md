@@ -51,7 +51,7 @@ Ouvrir http://localhost:5173 (utiliser localhost, pas 127.0.0.1, côté navigate
 
 ### Tests
 
-Backend : `php artisan test` depuis backend. Frontend : `npm test` et `npm run build` depuis frontend. 41 tests backend et 43 tests frontend écrits. Les 29 tests des phases 1 à 4 ont été confirmés localement et les 13 contrôles manuels de phase 5 sont validés ; les sorties détaillées des tests automatisés des phases 5 à 7 et de la refonte restent à confirmer. SQLite en mémoire pour les tests backend, MySQL pour l'application. Après installation, conserver composer.lock et package-lock.json dans Git.
+Backend : `php artisan test` depuis backend. Frontend : `npm test` et `npm run build` depuis frontend. 46 tests backend et 46 tests frontend écrits. Les 29 tests des phases 1 à 4 ont été confirmés localement et les 13 contrôles manuels de phase 5 sont validés ; les sorties détaillées des tests automatisés des phases 5 à 7 et de la refonte restent à confirmer. SQLite en mémoire pour les tests backend, MySQL pour l'application. Après installation, conserver composer.lock et package-lock.json dans Git.
 
 L'environnement de travail n'a pas accès aux registres de dépendances ; les commandes ci-dessus restent à valider sur une machine connectée. La configuration de production (routage SPA F5, proxy et HTTPS) sera traitée au déploiement.
 
@@ -107,3 +107,7 @@ Navigation responsive, thème Bootstrap commun, tableaux et statuts réutilisabl
 ## Audit final du code
 
 Voir [docs/audit.md](docs/audit.md). Les contrôles de stock et de session ont été renforcés ; les tests sont isolés sur SQLite en mémoire. Les messages de validation ont été traduits pour les règles utilisées. Les 8 nouveaux tests restent à exécuter ; aucun changement de dépendance ni migration supplémentaire.
+
+## Comptes et préférences
+
+Le gérant peut activer/désactiver un client sans supprimer ses données. Une migration ajoute `users.active` (vrai par défaut). Un compte inactif ne peut pas se connecter ni accéder aux API protégées ; les sessions stockées en base sont supprimées à la désactivation. L’interface propose les thèmes clair/sombre et les langues FR/EN/AR, avec direction RTL en arabe. Les préférences restent en localStorage, hors Redux. Les libellés et messages métier connus sont traduits côté React ; Laravel choisit la langue des validations via Accept-Language. Les données saisies ne sont pas traduites. Aucun nouveau paquet. Relancer `php artisan migrate`, `php artisan test`, `npm test` et `npm run build` ; vérifier chaque rôle et langue dans le navigateur.

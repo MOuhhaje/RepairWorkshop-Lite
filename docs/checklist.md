@@ -18,7 +18,7 @@ Légende : « confirmé » = résultat communiqué par le développeur ; « impl
 | React Router v6, six routes, useParams, protection, Outlet, 404 | Implémenté ; conserver v6 conformément au cahier, vulnérabilités non résolues |
 | Bootstrap, animation, asset src/assets | Présents dans le code ; vérifier visuellement |
 | Deux hooks utilisés chacun au moins deux fois | useLoadData sur plusieurs écrans et useQueryFilters sur deux listes |
-| Six tests passants minimum | 29 confirmés (17 backend + 12 frontend) jusqu'à phase 4 ; 84 écrits au total, résultats ultérieurs à confirmer |
+| Six tests passants minimum | 29 confirmés (17 backend + 12 frontend) jusqu'à phase 4 ; 92 écrits au total, résultats ultérieurs à confirmer |
 | Quatre états sur chaque écran de données | Implémentés ; test exhaustif serveur coupé et réessai à faire |
 
 ## Livraison
@@ -33,7 +33,7 @@ Légende : « confirmé » = résultat communiqué par le développeur ; « impl
 ## Validation locale finale
 
 1. Lancer les migrations sans effacer les données : php artisan migrate.
-2. Exécuter php artisan test (41 tests attendus), npm test (43 tests attendus), npm run build.
+2. Exécuter php artisan test (46 tests attendus), npm test (46 tests attendus), npm run build.
 3. Tester le dashboard vide puis avec des dossiers payés, impayés, annulés, échoués et clôturés ; recalculer les quatre KPI à la main.
 4. Combiner recherche, statut et type, copier l'URL dans un nouvel onglet et actualiser.
 5. Arrêter Laravel pendant une consultation, vérifier le message et le bouton Réessayer ; redémarrer Laravel et réessayer.
@@ -43,3 +43,9 @@ Légende : « confirmé » = résultat communiqué par le développeur ; « impl
 ## Soutenance (15 minutes)
 
 2 min problème et utilisateurs ; 6 min démonstration avec Redux DevTools (deux rôles, CRUD, refus métier, filtres, URL copiée, KPI vérifié, serveur arrêté, F5 en ligne, voyage dans le temps) ; 2 min retour d'expérience ; 5 min questions. Préparer l'explication du code, les choix Redux/local/calculé et les exemples d'usage de l'IA. Les deux membres parlent si travail en binôme.
+
+## Extension avant livraison
+
+- [ ] Activer/désactiver un client, vérifier connexion et session existante, puis réactiver.
+- [ ] Vérifier le thème sombre et la persistance après actualisation.
+- [ ] Vérifier FR/EN/AR, la direction RTL, les formulaires, tableaux et messages de validation.

@@ -3,7 +3,7 @@ import { useDispatch } from 'react-redux'
 import api from '../api'
 import CrudPage from '../components/CrudPage'
 import useLoadData from '../hooks/useLoadData'
-import { fetchClients, selectClients, updateClient } from '../store/clientsSlice'
+import { fetchClients, selectClients, updateClient, setClientStatus } from '../store/clientsSlice'
 
 const fields = [
   { name: 'name', label: 'Nom', maxLength: 255 },
@@ -28,8 +28,5 @@ export default function Clients() {
     await data.reload().catch(() => {})
   }
 
-  return <CrudPage title="Clients" description="Gérez les comptes clients et leurs coordonnées." data={data} fields={fields} columns={columns(t)} onSave={save} extraAction={async item => {
-      await api.patch('/clients/' + item.id + '/status', { active: !item.active })
-      await data.reload()
-    }} extraLabel={item => item.active ? 'Désactiver' : 'Activer'} />
+  return <CrudPage title="Clients" description="Gérez les comptes clients et leurs coordonnées." data={data} fields={fields} columns={columns(t)} onSave={save} extraAction={item => dispatch(setClientStatus({ id: item.id, active: !item.active })).unwrap()} extraLabel={item => item.active ? 'Désactiver' : 'Activer'} />
 }

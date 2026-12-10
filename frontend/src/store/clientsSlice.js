@@ -9,12 +9,16 @@ export const fetchClients = createAsyncThunk('clients/fetchClients', (_, context
 export const updateClient = createAsyncThunk('clients/updateClient', ({ id, values }, context) =>
   request(async () => (await api.put('/clients/' + id, values)).data, context))
 
+export const setClientStatus = createAsyncThunk('clients/setClientStatus', ({ id, active }, context) =>
+  request(async () => (await api.patch('/clients/' + id + '/status', { active })).data, context))
+
 const clientsSlice = createSlice({
   name: 'clients',
   initialState: initialCrudState,
   reducers: {},
   extraReducers: builder => crudCases(builder, fetchClients, [
     [updateClient, updateItem],
+    [setClientStatus, updateItem],
   ]),
 })
 

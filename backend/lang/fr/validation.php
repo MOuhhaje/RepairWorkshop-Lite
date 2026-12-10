@@ -13,6 +13,7 @@ return [
     'distinct' => 'Le champ :attribute contient une valeur en double.',
     'in' => 'La valeur de :attribute est invalide.',
     'array' => 'Le champ :attribute doit être un tableau valide.',
+    'boolean' => 'Le champ :attribute doit être vrai ou faux.',
     'list' => 'Le champ :attribute doit être une liste.',
     'min' => [
         'numeric' => 'Le champ :attribute doit être au moins égal à :min.',
@@ -25,6 +26,7 @@ return [
         'array' => 'Le champ :attribute ne doit pas dépasser :max éléments.',
     ],
     'attributes' => [
+        'active' => 'statut du compte',
         'name' => 'nom',
         'email' => 'adresse e-mail',
         'password' => 'mot de passe',
