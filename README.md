@@ -5,7 +5,7 @@ Application web de suivi des clients, appareils, réparations, devis et pièces.
 Version pédagogique simplifiée de [RepairWorkshop](https://github.com/MOuhhaje/RepairWorkshop).
 
 ## État actuel
-Conception et initialisation du code réalisées. L'API de santé et l'écran de connexion technique sont implémentés mais non exécutés. Authentification métier, CRUD, tests exécutés et déploiement restent à faire.
+Conception, initialisation et code d'authentification réalisés. Laravel 13.46.0 installé localement avec audit Composer sans avis ; Vite démarré et 3 tests de santé frontend passés après mise à jour locale de Vitest 4.1.12 (fichiers de verrouillage à synchroniser). La nouvelle authentification reste à valider localement.
 
 ## Technologies retenues
 React (JavaScript), Vite, Redux Toolkit, React Router v6, Bootstrap CSS, Axios, Laravel, Sanctum et MySQL. Vitest pour les tests frontend ; tests Laravel pour les règles serveur. Installation locale, sans Docker.
@@ -47,25 +47,33 @@ npm install
 npm run dev
 ```
 
-Ouvrir http://localhost:5173 (utiliser localhost, pas 127.0.0.1, côté navigateur). Vite transmet /api et /sanctum à Laravel ; le serveur Laravel doit rester actif. Le bouton de vérification permet de réessayer après un arrêt du serveur.
+Ouvrir http://localhost:5173 (utiliser localhost, pas 127.0.0.1, côté navigateur). Vite transmet /api et /sanctum à Laravel ; le serveur Laravel doit rester actif. Pour créer les comptes fictifs, lancer `php artisan db:seed` après les migrations. Le formulaire de connexion utilise les cookies de session Sanctum et CSRF.
 
 ### Tests
 
-Backend : `php artisan test` depuis backend. Frontend : `npm test` et `npm run build` depuis frontend. Un test HTTP et trois tests du reducer de santé sont écrits, non exécutés. Après installation, conserver composer.lock et package-lock.json dans Git.
+Backend : `php artisan test` depuis backend. Frontend : `npm test` et `npm run build` depuis frontend. Un test HTTP de santé, six tests backend d'authentification et six tests de reducers frontend sont écrits ; seuls les trois tests frontend de santé ont été confirmés localement. Après installation, conserver composer.lock et package-lock.json dans Git.
 
 L'environnement de travail n'a pas accès aux registres de dépendances ; les commandes ci-dessus restent à valider sur une machine connectée. La configuration de production (routage SPA F5, proxy et HTTPS) sera traitée au déploiement.
 
 ## Comptes de test
-À créer via un seeder de démonstration : gérant, technicien et client. Aucun mot de passe réel dans Git.
+Comptes fictifs créés par `php artisan db:seed` uniquement en environnement local/testing :
+
+| E-mail | Rôle |
+|---|---|
+| gerant@repairworkshop.test | Gérant |
+| technicien@repairworkshop.test | Technicien |
+| client@repairworkshop.test | Client |
+
+Mot de passe de démonstration commun : `DemoPassword2026!`. Ne jamais utiliser ces comptes en production.
 
 ## Fonctionnalités réalisées
-Scaffold Laravel standard, endpoint GET /api/health, projet React/Vite, Bootstrap et logo, Redux Provider/store et thunk avec trois états, écran de vérification API avec erreur et réessai, route d'accueil et 404. Non validés par exécution.
+Scaffold Laravel standard, endpoint GET /api/health, projet React/Vite, Bootstrap et logo, Redux Provider/store et thunk avec trois états, écran de vérification API avec erreur et réessai, route d'accueil et 404. Les trois tests du reducer de santé passent localement. Authentification par session, middleware de rôle, seeder fictif, formulaire de connexion et routes protégées ajoutés ; validation d'exécution à faire.
 
 ## Fonctionnalités non réalisées
-Authentification réelle, rôles, CRUD, règles métier, dashboard, filtres, hooks réutilisables et déploiement restent à développer. Les fonctions avancées du dépôt original sont exclues du périmètre pédagogique (voir conception).
+CRUD, règles métier, dashboard calculé, filtres, hooks réutilisables et déploiement restent à développer. Les trois espaces après connexion ne sont que des écrans provisoires. Les fonctions avancées du dépôt original sont exclues du périmètre pédagogique (voir conception).
 
 ## Bugs connus
-Aucun bug d'exécution confirmé ; installation, build et tests non vérifiés. Le backend reprend le squelette Laravel 13 avec configuration minimale ; les fichiers de verrouillage ne sont pas encore générés.
+React Router v6 conservé pour respecter le cahier des charges ; audit npm local signale encore deux vulnérabilités liées au routeur. Développement local uniquement avec données fictives ; pas de déploiement public avant résolution. Build, migrations et nouveaux tests d'authentification non confirmés. Les fichiers de verrouillage locaux restent à synchroniser.
 
 ## Captures d'écran
 À ajouter après réalisation (3 minimum).
